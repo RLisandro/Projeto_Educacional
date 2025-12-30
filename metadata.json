@@ -1,0 +1,5 @@
+{
+  "name": "EducaMais - Portal Educacional Interativo",
+  "description": "Um portal educacional aprimorado com React e Tailwind CSS, apresentando um assistente de IA com tecnologia Gemini para ajudar os alunos a tirar dúvidas sobre várias disciplinas.",
+  "requestFramePermissions": []
+}
