@@ -9,82 +9,50 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --primary-blue: #1e3a8a;
+        --accent-yellow: #f59e0b;
+        --bg-gray: #f8fafc;
+        --border-gray: #e2e8f0;
+      }
       body {
         font-family: 'Poppins', sans-serif;
+        color: #334155;
+        background-color: var(--bg-gray);
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
       }
-      /* For custom scrollbar in subject nav */
-      .no-scrollbar::-webkit-scrollbar {
-        display: none;
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
-      .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        75% { transform: translateX(4px); }
       }
-      /* Animation for study tips */
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
+      .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+      .animate-shake { animation: shake 0.3s ease-in-out; }
+
+      .premium-card {
+        background: white;
+        border: 1px solid var(--border-gray);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       }
-      .animate-fade-in {
-          animation: fadeIn 0.5s ease-in-out;
+      .premium-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 12px 30px -10px rgba(30, 58, 138, 0.1);
+        transform: translateY(-3px);
       }
-      /* Reposition VLibras button to align with other FABs */
-      div[vw-access-button] {
-        right: 1.5rem !important; /* Tailwind's right-6 */
-        bottom: 1.5rem !important; /* Tailwind's bottom-6 - Base of the stack */
-        position: fixed !important;
-        z-index: 50 !important;
-      }
-       /* Custom gradient text for the new logo */
-      .text-gradient {
-        background: linear-gradient(to right, #2563eb, #ea580c);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
-      }
-      .dark .text-gradient {
-         background: linear-gradient(to right, #60a5fa, #fb923c);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-fill-color: transparent;
-      }
-      /* Tooltip styles for Auth Page */
-      .tooltip {
-        position: absolute;
-        bottom: 100%;
-        left: 50%;
-        transform: translateX(-50%);
-        margin-bottom: 8px;
-        background-color: #334155; /* slate-700 */
-        color: white;
-        padding: 8px 12px;
-        border-radius: 6px;
-        font-size: 12px;
-        white-space: nowrap;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.2s, visibility 0.2s;
-        z-index: 10;
-        pointer-events: none;
-      }
-      .tooltip::after {
-        content: '';
-        position: absolute;
-        top: 100%;
-        left: 50%;
-        transform: translateX(-50%);
-        border-width: 5px;
-        border-style: solid;
-        border-color: #334155 transparent transparent transparent;
-      }
-      .has-tooltip:hover .tooltip {
-        opacity: 1;
-        visibility: visible;
-      }
+
+      .dark body { background-color: #020617; color: #cbd5e1; }
+      .dark .premium-card { background: #0f172a; border-color: #1e293b; }
+      .dark .premium-card:hover { border-color: var(--primary-blue); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5); }
     </style>
 <script type="importmap">
 {
@@ -97,10 +65,8 @@
 }
 </script>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 font-sans transition-colors duration-300">
+<body class="transition-colors duration-300">
     <div id="root"></div>
-
-    <!-- VLibras Widget -->
     <div vw class="enabled">
       <div vw-access-button class="active"></div>
       <div vw-plugin-wrapper>
@@ -109,9 +75,11 @@
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script>
-      new window.VLibras.Widget('https://vlibras.gov.br/app');
+      window.addEventListener('load', function() {
+        if (window.VLibras && typeof window.VLibras.Widget === 'function') {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+        }
+      });
     </script>
-    <!-- End VLibras Widget -->
-
 </body>
 </html>

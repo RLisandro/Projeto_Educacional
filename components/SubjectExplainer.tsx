@@ -37,6 +37,13 @@ const subjectData = {
         authors: ['Platão', 'Aristóteles', 'René Descartes', 'Immanuel Kant'],
         importance: 'Desenvolve a capacidade de argumentação, o pensamento lógico e a autonomia intelectual. A filosofia nos ensina a questionar o senso comum e a fundamentar nossas próprias convicções.',
         areas: ['Ética e Moral', 'Teoria do Conhecimento', 'Filosofia Política', 'Metafísica', 'Lógica']
+    },
+    'ENSINO RELIGIOSO': {
+        title: 'Ensino Religioso e Diversidade',
+        introduction: 'O Ensino Religioso é uma disciplina que estuda o fenômeno religioso a partir de diversas perspectivas: histórica, sociológica, antropológica e ética. Busca promover o conhecimento das tradições religiosas sem proselitismo.',
+        authors: ['Mircea Eliade', 'Rudolf Otto', 'Leonardo Boff'],
+        importance: 'É essencial para promover a cultura de paz, a tolerância e o respeito às diferenças. Ajuda o estudante a compreender os valores que fundamentam diversas culturas e a combater o preconceito religioso.',
+        areas: ['História das Religiões', 'Mitos e Símbolos', 'Ética e Cidadania', 'Diversidade Religiosa no Brasil', 'Manifestações do Sagrado']
     }
 };
 
@@ -56,7 +63,6 @@ const SubjectExplainer: React.FC<SubjectExplainerProps> = ({ selectedSubject, su
         setTimeout(() => {
             if (sectionRef.current) {
                 // Calculate position: Element Top + Current Scroll - Sticky Headers Offset
-                // Header (64px) + Nav (approx 60px) + Padding buffer (~20px) = ~144px
                 const headerOffset = 150; 
                 const elementPosition = sectionRef.current.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.scrollY - headerOffset;

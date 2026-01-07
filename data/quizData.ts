@@ -17,144 +17,30 @@ export const quizzes: Record<string, QuizCollection> = {
             { question: "A Crise dos Mísseis de 1962 envolveu a instalação de mísseis soviéticos em qual país?", options: ["Vietnã", "Alemanha Oriental", "Cuba", "Afeganistão"], correctAnswer: "Cuba" },
             { question: "Qual evento é considerado o marco do fim da Guerra Fria?", options: ["A Guerra do Vietnã", "A queda do Muro de Berlim", "A crise do petróleo de 1973", "A Revolução Cubana"], correctAnswer: "A queda do Muro de Berlim" },
         ],
-        "Brasil Império": [
-            { question: "Quem proclamou a Independência do Brasil em 1822?", options: ["Dom João VI", "Dom Pedro I", "Marechal Deodoro da Fonseca", "José Bonifácio"], correctAnswer: "Dom Pedro I" },
-            { question: "Qual foi a principal atividade econômica durante o Segundo Reinado?", options: ["Mineração de ouro", "Produção de açúcar", "Cultivo de café", "Extração de pau-brasil"], correctAnswer: "Cultivo de café" },
-            { question: "A Lei Áurea, que aboliu a escravidão, foi assinada em que ano?", options: ["1822", "1850", "1888", "1889"], correctAnswer: "1888" },
-            { question: "Qual foi a maior guerra que o Brasil participou durante o Império?", options: ["Guerra da Cisplatina", "Guerra do Paraguai", "Guerra dos Farrapos", "Guerra de Canudos"], correctAnswer: "Guerra do Paraguai" },
-            { question: "Como terminou o período imperial no Brasil?", options: ["Com a morte de Dom Pedro II", "Através de um plebiscito popular", "Com a Proclamação da República", "Após uma guerra civil"], correctAnswer: "Com a Proclamação da República" },
-        ],
-        "Primeira Guerra Mundial": [
-            { question: "Qual foi o estopim da Primeira Guerra Mundial?", options: ["A invasão da Polônia", "O assassinato do arquiduque Francisco Ferdinando", "A Revolução Russa", "O ataque a Pearl Harbor"], correctAnswer: "O assassinato do arquiduque Francisco Ferdinando" },
-            { question: "Quais eram as duas principais alianças que se enfrentaram na guerra?", options: ["Eixo e Aliados", "Impérios Centrais e Aliados", "Tríplice Entente e Tríplice Aliança", "OTAN e Pacto de Varsóvia"], correctAnswer: "Tríplice Entente e Tríplice Aliança" },
-            { question: "A guerra de trincheiras foi uma característica marcante de qual frente de batalha?", options: ["Frente Oriental", "Frente Africana", "Frente Ocidental", "Frente Balcânica"], correctAnswer: "Frente Ocidental" },
-            { question: "Qual tratado, assinado em 1919, impôs duras sanções à Alemanha e é considerado uma das causas da Segunda Guerra?", options: ["Tratado de Tordesilhas", "Tratado de Versalhes", "Pacto de Aço", "Acordo de Munique"], correctAnswer: "Tratado de Versalhes" },
-            { question: "Qual país entrou na guerra em 1917 ao lado da Entente, sendo decisivo para a vitória aliada?", options: ["Brasil", "Japão", "Itália", "Estados Unidos"], correctAnswer: "Estados Unidos" },
-        ],
-        "Reforma Protestante": [
-            { question: "Quem é considerado o líder da Reforma Protestante ao publicar suas 95 Teses?", options: ["João Calvino", "Henrique VIII", "Martinho Lutero", "Ulrico Zuínglio"], correctAnswer: "Martinho Lutero" },
-            { question: "A venda de indulgências pela Igreja Católica foi um dos principais alvos de crítica. O que eram indulgências?", options: ["A nomeação de bispos", "O perdão dos pecados em troca de pagamento", "A tradução da Bíblia", "A construção de catedrais"], correctAnswer: "O perdão dos pecados em troca de pagamento" },
-            { question: "Qual doutrina, defendida por João Calvino, afirmava que a salvação era decidida por Deus antes do nascimento?", options: ["Salvação pela fé", "Livre-arbítrio", "Predestinação", "Transubstanciação"], correctAnswer: "Predestinação" },
-            { question: "Na Inglaterra, a Reforma foi conduzida pelo rei Henrique VIII, resultando na criação de qual Igreja?", options: ["Igreja Luterana", "Igreja Batista", "Igreja Anglicana", "Igreja Presbiteriana"], correctAnswer: "Igreja Anglicana" },
-            { question: "Qual invenção foi fundamental para a rápida disseminação das ideias reformistas na Europa?", options: ["O telescópio", "A bússola", "A pólvora", "A prensa de tipos móveis de Gutenberg"], correctAnswer: "A prensa de tipos móveis de Gutenberg" },
-        ],
-        "Antigo Egito": [
-            { question: "Qual era o título dado ao governante supremo do Antigo Egito?", options: ["César", "Imperador", "Rei", "Faraó"], correctAnswer: "Faraó" },
-            { question: "Qual rio foi fundamental para o desenvolvimento da civilização egípcia?", options: ["Rio Tigre", "Rio Eufrates", "Rio Nilo", "Rio Jordão"], correctAnswer: "Rio Nilo" },
-            { question: "Como se chamava o sistema de escrita baseado em símbolos do Antigo Egito?", options: ["Cuneiforme", "Alfabeto", "Hieróglifos", "Sânscrito"], correctAnswer: "Hieróglifos" },
-            { question: "As pirâmides de Gizé foram construídas com qual propósito principal?", options: ["Servir como palácios", "Servir como templos religiosos", "Servir como tumbas para os faraós", "Servir como observatórios astronômicos"], correctAnswer: "Servir como tumbas para os faraós" },
-            { question: "O processo de mumificação era realizado pelos egípcios por acreditarem na:", options: ["Reencarnação imediata", "Vida após a morte", "Inexistência da alma", "Comunicação com os deuses"], correctAnswer: "Vida após a morte" },
-        ],
     },
     "GEOGRAFIA": {
         "Biomas Brasileiros": [
             { question: "Qual é o maior bioma do Brasil em extensão territorial?", options: ["Cerrado", "Mata Atlântica", "Amazônia", "Pampa"], correctAnswer: "Amazônia" },
             { question: "Qual bioma é conhecido como a 'savana brasileira'?", options: ["Caatinga", "Pantanal", "Cerrado", "Pampa"], correctAnswer: "Cerrado" },
-            { question: "A Caatinga é um bioma exclusivo do Brasil, predominante em qual região?", options: ["Norte", "Sul", "Centro-Oeste", "Nordeste"], correctAnswer: "Nordeste" },
-            { question: "Qual bioma é uma planície inundável, com grande biodiversidade?", options: ["Pantanal", "Mata Atlântica", "Pampa", "Amazônia"], correctAnswer: "Pantanal" },
-            { question: "O Pampa, também conhecido como Campos Sulinos, é caracterizado por qual tipo de vegetação?", options: ["Florestas densas", "Árvores tortuosas e gramíneas", "Vegetação herbácea (campos)", "Plantas xerófitas"], correctAnswer: "Vegetação herbácea (campos)" },
-        ],
-        "Globalização": [
-            { question: "O que são empresas transnacionais ou multinacionais?", options: ["Empresas que operam apenas em seu país de origem", "Empresas estatais de grande porte", "Empresas com filiais em diversos países", "Empresas que vendem produtos pela internet"], correctAnswer: "Empresas com filiais em diversos países" },
-            { question: "Qual organização internacional é responsável por regular o comércio entre os países?", options: ["ONU", "FMI", "Banco Mundial", "OMC"], correctAnswer: "OMC" },
-            { question: "A formação de blocos econômicos, como a União Europeia e o MERCOSUL, é uma característica de qual processo?", options: ["Regionalização", "Nacionalismo", "Fragmentação", "Isolacionismo"], correctAnswer: "Regionalização" },
-            { question: "Qual o principal impacto da globalização na cultura?", options: ["A preservação de todas as culturas locais", "A homogeneização cultural e o hibridismo", "O isolamento cultural dos países", "O fim das manifestações culturais"], correctAnswer: "A homogeneização cultural e o hibridismo" },
-            { question: "A 'Terceira Revolução Industrial' ou 'Revolução Técnico-Científica-Informacional' é marcada pelo avanço de qual setor?", options: ["Indústria têxtil", "Siderurgia", "Tecnologia da informação e comunicação", "Indústria automobilística"], correctAnswer: "Tecnologia da informação e comunicação" },
-        ],
-        "Fontes de Energia": [
-            { question: "Qual das seguintes fontes de energia NÃO é renovável?", options: ["Solar", "Eólica", "Carvão Mineral", "Hidrelétrica"], correctAnswer: "Carvão Mineral" },
-            { question: "A energia eólica é gerada a partir da força:", options: ["Das águas dos rios", "Do calor do Sol", "Dos ventos", "Das marés"], correctAnswer: "Dos ventos" },
-            { question: "Qual é a principal fonte da matriz energética brasileira?", options: ["Nuclear", "Hidrelétrica", "Gás Natural", "Eólica"], correctAnswer: "Hidrelétrica" },
-            { question: "O petróleo, o carvão mineral e o gás natural são classificados como:", options: ["Combustíveis fósseis", "Energias limpas", "Biocombustíveis", "Fontes alternativas"], correctAnswer: "Combustíveis fósseis" },
-            { question: "Qual o principal problema ambiental associado à queima de combustíveis fósseis?", options: ["Poluição sonora", "Desmatamento", "Emissão de gases de efeito estufa", "Contaminação do solo"], correctAnswer: "Emissão de gases de efeito estufa" },
         ],
     },
     "FILOSOFIA": {
         "Filosofia Grega Clássica": [
             { question: "Qual filósofo é famoso pelo método da maiêutica e pela frase 'Só sei que nada sei'?", options: ["Platão", "Aristóteles", "Sócrates", "Pitágoras"], correctAnswer: "Sócrates" },
             { question: "A 'Alegoria da Caverna' foi escrita por qual pensador para explicar sua Teoria das Ideias?", options: ["Heráclito", "Parmênides", "Demócrito", "Platão"], correctAnswer: "Platão" },
-            { question: "Qual filósofo foi discípulo de Platão e tutor de Alexandre, o Grande?", options: ["Sócrates", "Aristóteles", "Epicuro", "Zenão de Cítio"], correctAnswer: "Aristóteles" },
-            { question: "Para Aristóteles, a 'eudaimonia' (felicidade) é alcançada através da:", options: ["Busca por prazeres imediatos", "Vida dedicada à razão e à virtude", "Aceitação passiva do destino", "Negação do mundo material"], correctAnswer: "Vida dedicada à razão e à virtude" },
-            { question: "Quem são considerados os três grandes filósofos do período clássico grego?", options: ["Tales, Anaximandro e Anaxímenes", "Sócrates, Platão e Aristóteles", "Epicuro, Zenão e Pirro", "Heráclito, Parmênides e Demócrito"], correctAnswer: "Sócrates, Platão e Aristóteles" },
-        ],
-        "Iluminismo": [
-            { question: "O Iluminismo, ou Século das Luzes, defendia o primado da:", options: ["Fé sobre a razão", "Tradição sobre a inovação", "Razão sobre a autoridade e a tradição", "Emoção sobre o intelecto"], correctAnswer: "Razão sobre a autoridade e a tradição" },
-            { question: "Qual pensador iluminista propôs a divisão do poder estatal em Executivo, Legislativo e Judiciário?", options: ["John Locke", "Voltaire", "Montesquieu", "Rousseau"], correctAnswer: "Montesquieu" },
-            { question: "John Locke é considerado o 'pai' de qual corrente de pensamento?", options: ["Absolutismo", "Socialismo", "Liberalismo", "Anarquismo"], correctAnswer: "Liberalismo" },
-            { question: "Em sua obra 'O Contrato Social', qual filósofo afirma que 'o homem nasce bom, mas a sociedade o corrompe'?", options: ["Thomas Hobbes", "Jean-Jacques Rousseau", "Denis Diderot", "Adam Smith"], correctAnswer: "Jean-Jacques Rousseau" },
-            { question: "A 'Enciclopédia', grande obra de divulgação do conhecimento iluminista, foi organizada por:", options: ["Voltaire e Montesquieu", "Locke e Hobbes", "Diderot e D'Alembert", "Kant e Hegel"], correctAnswer: "Diderot e D'Alembert" },
-        ],
-        "Escola de Frankfurt": [
-            { question: "A Escola de Frankfurt é conhecida por desenvolver qual abordagem teórica?", options: ["Teoria Crítica", "Funcionalismo", "Positivismo", "Estruturalismo"], correctAnswer: "Teoria Crítica" },
-            { question: "O conceito de 'Indústria Cultural' foi cunhado por quais pensadores frankfurtianos?", options: ["Walter Benjamin e Herbert Marcuse", "Jürgen Habermas e Axel Honneth", "Theodor Adorno e Max Horkheimer", "Erich Fromm e Leo Löwenthal"], correctAnswer: "Theodor Adorno e Max Horkheimer" },
-            { question: "Segundo a Teoria Crítica, a 'Indústria Cultural' tem como principal efeito:", options: ["Democratizar o acesso à arte", "Promover o pensamento crítico e a reflexão", "Padronizar a cultura e transformá-la em mercadoria", "Incentivar a diversidade cultural"], correctAnswer: "Padronizar a cultura e transformá-la em mercadoria" },
-            { question: "Qual autor de 'O Homem Unidimensional' argumentou que a sociedade industrial avançada criou falsas necessidades?", options: ["Herbert Marcuse", "Walter Benjamin", "Max Horkheimer", "Jürgen Habermas"], correctAnswer: "Herbert Marcuse" },
-            { question: "A primeira geração da Escola de Frankfurt fez uma forte crítica a qual corrente filosófica?", options: ["Existencialismo", "Racionalismo", "Iluminismo", "Idealismo"], correctAnswer: "Iluminismo" },
-        ],
-        "Existencialismo": [
-            { question: "Qual é a principal tese do existencialismo, popularizada por Jean-Paul Sartre?", options: ["'Deus está morto'", "'A existência precede a essência'", "'Penso, logo existo'", "'Tudo flui'"], correctAnswer: "'A existência precede a essência'" },
-            { question: "Para Sartre, o ser humano está 'condenado a ser livre'. O que isso significa?", options: ["Que a liberdade é uma ilusão", "Que a liberdade é um fardo e uma responsabilidade total", "Que apenas algumas pessoas são livres", "Que a liberdade é concedida por Deus"], correctAnswer: "Que a liberdade é um fardo e uma responsabilidade total" },
-            { question: "Qual filósofo dinamarquês é considerado o 'pai' do existencialismo?", options: ["Friedrich Nietzsche", "Albert Camus", "Søren Kierkegaard", "Martin Heidegger"], correctAnswer: "Søren Kierkegaard" },
-            { question: "O conceito de 'absurdo', a busca humana por sentido em um universo sem sentido, é central na obra de qual autor?", options: ["Jean-Paul Sartre", "Albert Camus", "Simone de Beauvoir", "Karl Jaspers"], correctAnswer: "Albert Camus" },
-            { question: "Simone de Beauvoir, em 'O Segundo Sexo', aplica o pensamento existencialista à condição feminina com a famosa frase:", options: ["'O pessoal é político'", "'Meu corpo, minhas regras'", "'Não se nasce mulher, torna-se mulher'", "'Lugar de mulher é onde ela quiser'"], correctAnswer: "'Não se nasce mulher, torna-se mulher'" },
-        ],
-        "Filosofia Medieval": [
-            { question: "A Filosofia Medieval buscou conciliar principalmente a fé cristã com qual tradição filosófica?", options: ["A filosofia oriental", "A filosofia grega (razão)", "O ceticismo", "O epicurismo"], correctAnswer: "A filosofia grega (razão)" },
-            { question: "Qual filósofo, autor de 'Confissões', foi uma das figuras mais importantes da Patrística?", options: ["Santo Anselmo", "Santo Agostinho", "São Tomás de Aquino", "Guilherme de Ockham"], correctAnswer: "Santo Agostinho" },
-            { question: "A Escolástica, principal corrente da filosofia medieval, teve como seu maior expoente qual pensador?", options: ["Duns Scotus", "Pedro Abelardo", "São Tomás de Aquino", "Boécio"], correctAnswer: "São Tomás de Aquino" },
-            { question: "O 'Argumento Ontológico' para a existência de Deus foi proposto por qual filósofo?", options: ["Santo Agostinho", "São Boaventura", "Santo Anselmo", "Roger Bacon"], correctAnswer: "Santo Anselmo" },
-            { question: "Tomás de Aquino buscou harmonizar o cristianismo com a filosofia de:", options: ["Platão", "Sócrates", "Heráclito", "Aristóteles"], correctAnswer: "Aristóteles" },
-        ],
-        "Racionalismo e Empirismo": [
-            { question: "Qual filósofo é o principal representante do Racionalismo e autor da frase 'Penso, logo existo'?", options: ["John Locke", "René Descartes", "David Hume", "Baruch Spinoza"], correctAnswer: "René Descartes" },
-            { question: "Os empiristas, como John Locke, defendiam que todo conhecimento se origina da:", options: ["Fé religiosa", "Tradição", "Experiência sensorial", "Intuição inata"], correctAnswer: "Experiência sensorial" },
-            { question: "John Locke comparou a mente humana no nascimento a uma 'tábula rasa'. O que isso significa?", options: ["Que a mente já nasce com ideias", "Que a mente é uma folha em branco, preenchida pela experiência", "Que a mente é incapaz de conhecer a verdade", "Que a mente é naturalmente má"], correctAnswer: "Que a mente é uma folha em branco, preenchida pela experiência" },
-            { question: "O Racionalismo afirma que a principal fonte de conhecimento é a:", options: ["Observação", "Autoridade", "Razão", "Emoção"], correctAnswer: "Razão" },
-            { question: "Qual filósofo tentou sintetizar o Racionalismo e o Empirismo em sua 'filosofia crítica'?", options: ["Gottfried Leibniz", "George Berkeley", "Francis Bacon", "Immanuel Kant"], correctAnswer: "Immanuel Kant" },
         ],
     },
     "SOCIOLOGIA": {
-        "Max Weber: Ação Social e Burocracia": [
+        "Max Weber: Ação Social": [
             { question: "Qual das seguintes NÃO é um tipo de 'ação social' segundo Max Weber?", options: ["Ação racional com relação a fins", "Ação afetiva", "Ação tradicional", "Ação coercitiva"], correctAnswer: "Ação coercitiva" },
-            { question: "Para Weber, a sociologia é uma ciência que busca compreender e interpretar o sentido da:", options: ["Estrutura social", "Luta de classes", "Ação social", "Coesão social"], correctAnswer: "Ação social" },
-            { question: "O conceito de 'desencantamento do mundo' de Weber refere-se ao processo de:", options: ["Aumento da religiosidade popular", "Racionalização e intelectualização da vida social", "Crise econômica e social", "Surgimento de novos mitos"], correctAnswer: "Racionalização e intelectualização da vida social" },
-            { question: "Qual o tipo de dominação que se baseia na crença nas leis e na competência técnica, típica do Estado moderno?", options: ["Dominação tradicional", "Dominação carismática", "Dominação racional-legal", "Dominação patriarcal"], correctAnswer: "Dominação racional-legal" },
-            { question: "Em 'A Ética Protestante e o Espírito do Capitalismo', Weber relaciona a ascese protestante com o desenvolvimento de qual sistema?", options: ["Socialismo", "Feudalismo", "Capitalismo", "Comunismo"], correctAnswer: "Capitalismo" },
         ],
-        "Movimentos Sociais no Brasil": [
-            { question: "O Movimento dos Trabalhadores Rurais Sem Terra (MST) tem como principal bandeira de luta a:", options: ["Reforma agrária", "Redução de impostos", "Educação ambiental", "Demarcação de terras indígenas"], correctAnswer: "Reforma agrária" },
-            { question: "As 'Diretas Já' foi um grande movimento popular que reivindicava o que?", options: ["O fim da inflação", "A anistia política", "Eleições diretas para presidente durante a Ditadura Militar", "A criação do SUS"], correctAnswer: "Eleições diretas para presidente durante a Ditadura Militar" },
-            { question: "O movimento feminista no Brasil tem como uma de suas pautas históricas a luta por:", options: ["Salários mais baixos para mulheres", "Direitos políticos, como o voto, e igualdade de gênero", "A proibição do trabalho feminino", "O fim do divórcio"], correctAnswer: "Direitos políticos, como o voto, e igualdade de gênero" },
-            { question: "Qual movimento social luta pelo reconhecimento de seus territórios e pela preservação de sua cultura e modo de vida?", options: ["Movimento dos atingidos por barragens", "Movimento operário", "Movimento indígena", "Movimento estudantil"], correctAnswer: "Movimento indígena" },
-            { question: "As Jornadas de Junho de 2013 no Brasil foram marcadas por:", options: ["Uma pauta única e bem definida", "Apoio unânime da mídia tradicional", "Grandes manifestações populares com pautas difusas", "Liderança centralizada em um único partido"], correctAnswer: "Grandes manifestações populares com pautas difusas" },
-        ],
-        "Desigualdade Social": [
-            { question: "O processo que hierarquiza indivíduos e grupos em diferentes posições na estrutura social é chamado de:", options: ["Socialização", "Estratificação social", "Mobilidade social", "Coesão social"], correctAnswer: "Estratificação social" },
-            { question: "O Coeficiente de Gini é um indicador utilizado para medir:", options: ["O crescimento populacional", "O nível de desigualdade de renda", "A taxa de analfabetismo", "A expectativa de vida"], correctAnswer: "O nível de desigualdade de renda" },
-            { question: "A mobilidade social vertical ascendente ocorre quando um indivíduo:", options: ["Muda de cidade, mas mantém o mesmo status", "Permanece na mesma classe social de seus pais", "Sobe de uma classe social para outra superior", "Desce para uma classe social inferior"], correctAnswer: "Sobe de uma classe social para outra superior" },
-            { question: "Qual conceito se refere à sobreposição de diferentes formas de opressão (ex: gênero, raça, classe)?", options: ["Etnocentrismo", "Globalização", "Gentrificação", "Interseccionalidade"], correctAnswer: "Interseccionalidade" },
-            { question: "A pobreza é um fenômeno exclusivamente ligado à falta de renda?", options: ["Sim, define-se apenas pela renda", "Não, é um fenômeno multidimensional que envolve acesso a serviços", "Sim, apenas quem não tem dinheiro é pobre", "Não, está ligada apenas à falta de moradia"], correctAnswer: "Não, é um fenômeno multidimensional que envolve acesso a serviços" },
-        ],
-        "Émile Durkheim: Fato Social": [
-            { question: "Segundo Durkheim, qual é o objeto de estudo da Sociologia?", options: ["A ação social", "A luta de classes", "O fato social", "A cultura"], correctAnswer: "O fato social" },
-            { question: "Qual das seguintes NÃO é uma característica do Fato Social para Durkheim?", options: ["Coercitividade", "Exterioridade", "Generalidade", "Individualidade"], correctAnswer: "Individualidade" },
-            { question: "A 'coercitividade' de um fato social significa que ele:", options: ["É sempre violento", "É uma escolha pessoal", "Exerce poder sobre os indivíduos", "Pode ser ignorado sem consequências"], correctAnswer: "Exerce poder sobre os indivíduos" },
-            { question: "O que Durkheim entende por 'anomia'?", options: ["Um estado de harmonia social", "Um excesso de regras na sociedade", "Um estado de ausência de normas sociais claras", "Uma forma de governo"], correctAnswer: "Um estado de ausência de normas sociais claras" },
-            { question: "Qual obra de Durkheim é um estudo clássico sobre como fatores sociais influenciam um ato aparentemente individual?", options: ["O Capital", "A Ética Protestante e o Espírito do Capitalismo", "As Regras do Método Sociológico", "O Suicídio"], correctAnswer: "O Suicídio" },
-        ],
-        "Karl Marx: Luta de Classes": [
-            { question: "Para Karl Marx, qual é o motor da história?", options: ["A evolução das ideias", "A vontade dos grandes líderes", "O desenvolvimento tecnológico", "A luta de classes"], correctAnswer: "A luta de classes" },
-            { question: "No capitalismo, quais são as duas classes sociais antagônicas fundamentais, segundo Marx?", options: ["Senhores e servos", "Patrícios e plebeus", "Burguesia e Proletariado", "Clero e nobreza"], correctAnswer: "Burguesia e Proletariado" },
-            { question: "O que Marx define como 'mais-valia'?", options: ["O lucro obtido com a venda de mercadorias", "O salário pago ao trabalhador", "O valor do trabalho não pago ao trabalhador", "Os impostos pagos pela empresa"], correctAnswer: "O valor do trabalho não pago ao trabalhador" },
-            { question: "O conceito de 'alienação' no trabalho, para Marx, refere-se a:", options: ["A distração do trabalhador durante o expediente", "O trabalhador não se reconhecer no produto do seu trabalho", "A demissão de um funcionário", "A especialização excessiva das tarefas"], correctAnswer: "O trabalhador não se reconhecer no produto do seu trabalho" },
-            { question: "Qual seria a fase final da história, segundo a teoria marxista, onde não haveria mais classes sociais?", options: ["Socialismo", "Capitalismo de Estado", "Ditadura do Proletariado", "Comunismo"], correctAnswer: "Comunismo" },
-        ],
-        "Indústria Cultural": [
-            { question: "O conceito de 'Indústria Cultural' foi desenvolvido por pensadores de qual escola teórica?", options: ["Círculo de Viena", "Escola de Chicago", "Positivismo", "Escola de Frankfurt"], correctAnswer: "Escola de Frankfurt" },
-            { question: "Qual o principal efeito da Indústria Cultural sobre a arte e a cultura?", options: ["Torna a arte mais acessível e diversificada", "Transforma a cultura em mercadoria e a padroniza", "Incentiva a produção de arte de vanguarda", "Liberta a arte das amarras do mercado"], correctAnswer: "Transforma a cultura em mercadoria e a padroniza" },
-            { question: "Segundo Adorno e Horkheimer, a Indústria Cultural promove um entretenimento que leva à:", options: ["Reflexão crítica", "Revolução social", "Passividade e conformismo", "Criatividade individual"], correctAnswer: "Passividade e conformismo" },
-            { question: "Qual a diferença entre 'arte séria' e o produto da 'Indústria Cultural'?", options: ["Não há diferença fundamental", "A arte séria é para poucos, a indústria cultural é para todos", "A arte séria promove a reflexão, a indústria cultural visa o consumo", "A arte séria é antiga, a indústria cultural é moderna"], correctAnswer: "A arte séria promove a reflexão, a indústria cultural visa o consumo" },
-            { question: "A publicidade e o marketing são elementos centrais para o funcionamento de qual fenômeno?", options: ["Cultura popular autêntica", "Indústria Cultural", "Folclore", "Arte erudita"], correctAnswer: "Indústria Cultural" },
-        ],
+    },
+    "ENSINO RELIGIOSO": {
+        "Diversidade e Fundamentos": [
+            { question: "O que significa o termo 'sincretismo religioso'?", options: ["A proibição de cultos", "A fusão de elementos de diferentes crenças", "A negação de toda divindade", "O estudo científico das religiões"], correctAnswer: "A fusão de elementos de diferentes crenças" },
+            { question: "Qual é o principal objetivo do diálogo inter-religioso?", options: ["Converter outras pessoas", "Promover a paz e o respeito mútuo", "Unificar todas as religiões em uma só", "Debater quem está certo"], correctAnswer: "Promover a paz e o respeito mútuo" },
+            { question: "O Brasil é considerado um Estado Laico. Isso significa que:", options: ["O país não permite religiões", "O Estado possui uma religião oficial", "Há separação entre Estado e Igreja, garantindo liberdade a todos", "Apenas religiões cristãs são permitidas"], correctAnswer: "Há separação entre Estado e Igreja, garantindo liberdade a todos" },
+            { question: "Qual das religiões abaixo é considerada monoteísta?", options: ["Hinduísmo", "Islamismo", "Budismo", "Xintoísmo"], correctAnswer: "Islamismo" }
+        ]
     }
 };

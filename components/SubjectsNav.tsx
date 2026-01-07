@@ -35,6 +35,12 @@ const SubjectsNav: React.FC<SubjectsNavProps> = ({ subjects, selectedSubject, on
             inactiveColor: 'text-purple-700 dark:text-purple-400',
             border: 'border-purple-200 dark:border-purple-800'
         },
+        'ENSINO RELIGIOSO': { 
+            icon: 'fa-solid fa-hands-praying', 
+            activeColor: 'bg-teal-600 border-teal-600', 
+            inactiveColor: 'text-teal-700 dark:text-teal-400',
+            border: 'border-teal-200 dark:border-teal-800'
+        },
     };
 
     const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, subjectName: string) => {

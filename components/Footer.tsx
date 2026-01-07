@@ -24,25 +24,23 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="text-gray-400">
                             <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" />
                         </svg>
-                        <p className="font-bold text-white text-2xl">
-                            <span className="text-blue-400">Educação</span>
-                            <span className="text-gray-400 font-normal mx-1">e</span>
-                            <span className="text-orange-400">Mais</span>
+                        <p className="font-bold text-white text-2xl uppercase tracking-tighter">
+                            Educa<span className="text-orange-400">Mais</span>
                         </p>
                     </div>
-                    <div className="flex justify-center flex-wrap gap-x-6 gap-y-2 mb-6">
+                    <div className="flex justify-center flex-wrap gap-x-6 gap-y-2 mb-6 text-sm font-medium">
                         <button onClick={() => setIsAboutModalOpen(true)} className="hover:text-white transition-colors">Sobre</button>
                         <button onClick={() => setIsAdvertiseModalOpen(true)} className="hover:text-white transition-colors">Anuncie</button>
                         <button onClick={() => setIsContactModalOpen(true)} className="hover:text-white transition-colors">Fale Conosco</button>
                         <button onClick={() => setIsPrivacyModalOpen(true)} className="hover:text-white transition-colors">Privacidade</button>
                     </div>
                      <div className="flex justify-center space-x-6 mb-6 text-xl">
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Facebook do Educação e Mais"><i className="fab fa-facebook"></i></a>
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Instagram do Educação e Mais"><i className="fab fa-instagram"></i></a>
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Twitter do Educação e Mais"><i className="fab fa-twitter"></i></a>
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Youtube do Educação e Mais"><i className="fab fa-youtube"></i></a>
+                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Facebook"><i className="fab fa-facebook"></i></a>
+                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Twitter"><i className="fab fa-twitter"></i></a>
+                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Youtube"><i className="fab fa-youtube"></i></a>
                     </div>
-                    <p className="text-sm">&copy; {new Date().getFullYear()} Educação e Mais Portal Educacional. Todos os direitos reservados.</p>
+                    <p className="text-xs font-bold uppercase tracking-widest opacity-50">&copy; {new Date().getFullYear()} EducaMais Portal Educacional. Todos os direitos reservados.</p>
                     <div className="mt-6 border-t border-gray-700 pt-4">
                         <button
                             onClick={onAdminClick}

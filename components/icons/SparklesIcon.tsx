@@ -3,17 +3,17 @@ import React from 'react';
 
 export const SparklesIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     <svg 
-        xmlns="http://www.w3.org/2000/svg" 
-        width="24" 
-        height="24" 
         viewBox="0 0 24 24" 
         fill="none" 
-        stroke="currentColor" 
-        strokeWidth="2" 
-        strokeLinecap="round" 
-        strokeLinejoin="round" 
+        xmlns="http://www.w3.org/2000/svg"
         {...props}
     >
-        <path d="M9.93 2.65c.13-.24.4-.38.69-.38s.56.14.69.38l1.41 2.46 2.71.4c.28.04.5.24.57.51s-.04.56-.29.71l-1.96 1.91.46 2.7c.05.28-.11.55-.38.65s-.55.04-.74-.14l-2.42-1.27-2.42 1.27c-.2.11-.45.1-.64-.04s-.32-.38-.28-.65l.46-2.7-1.96-1.91c-.24-.24-.36-.54-.29-.8s.29-.47.57-.51l2.71-.4 1.41-2.46zM18 10c.13-.24.4-.38.69-.38s.56.14.69.38l.83 1.45 1.59.23c.28.04.5.24.57.51s-.04.56-.29.71l-1.15 1.12.27 1.58c.05.28-.11.55-.38.65s-.55.04-.74-.14l-1.42-0.75-1.42.75c-.2.11-.45.1-.64-.04s-.32-.38-.28-.65l.27-1.58-1.15-1.12c-.24-.24-.36-.54-.29-.8s.29-.47.57-.51l1.59-.23.83-1.45z"/>
+        <rect x="5" y="3" width="14" height="18" rx="3" stroke="currentColor" strokeWidth="2" />
+        <path d="M9 8H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="opacity-40" />
+        <path d="M9 12H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="opacity-40" />
+        <path d="M17 16L18.5 17.5L21 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M19 6L20 4M21 7L23 6.5M18 9L17 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="20" cy="5" r="1" fill="currentColor" />
+        <path d="M5 18C5 19.6569 6.34315 21 8 21" stroke="currentColor" strokeWidth="2" className="opacity-30" />
     </svg>
 );

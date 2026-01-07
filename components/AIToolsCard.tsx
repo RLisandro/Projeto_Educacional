@@ -12,58 +12,71 @@ interface AIToolsCardProps {
 
 const AIToolsCard: React.FC<AIToolsCardProps> = ({ onChatbotClick, onSummaryClick, onTranslateClick }) => {
     return (
-        <section className="bg-gradient-to-br from-blue-50 via-gray-50 to-orange-50 dark:from-slate-800 dark:via-slate-900 dark:to-gray-800 p-6 rounded-lg border border-gray-200 dark:border-slate-700 shadow-sm">
-            <div className="text-center mb-6">
-                <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
-                    Potencialize seus Estudos com a Nossa <span className="text-gradient">Central de IA</span>
+        <section className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden relative">
+            {/* Elemento Decorativo Discreto */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 dark:bg-blue-900/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+            
+            <div className="text-center mb-12 relative z-10">
+                <span className="inline-block px-3 py-1 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold uppercase tracking-[0.2em] rounded-md border border-amber-100 dark:border-amber-800/50">
+                    IA Educativa
+                </span>
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-4 tracking-tight">
+                    Recursos de Inteligência Acadêmica
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 mt-1">
-                    Use nossas ferramentas inteligentes para tirar dúvidas, resumir textos e traduzir conteúdos.
+                <p className="text-slate-500 dark:text-slate-400 mt-2 max-w-xl mx-auto text-sm">
+                    Aperfeiçoe seus estudos com ferramentas de processamento de linguagem.
                 </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                {/* Chat Tira-Dúvidas */}
-                <div className="bg-white dark:bg-slate-800/50 p-4 rounded-lg border border-gray-200 dark:border-slate-700 hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 flex flex-col items-center">
-                    <BrainCircuitIcon className="h-10 w-10 text-blue-600 dark:text-blue-400 mb-3" />
-                    <h3 className="font-bold text-lg text-gray-900 dark:text-white">Chat Tira-Dúvidas</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 my-2 flex-grow">
-                        Faça perguntas sobre qualquer matéria e obtenha respostas instantâneas.
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                {/* Chatbot */}
+                <div className="premium-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <BrainCircuitIcon className="h-6 w-6 text-blue-900 dark:text-blue-400" />
+                    </div>
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white">EducaBot</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 flex-grow leading-relaxed">
+                        Tire dúvidas específicas sobre qualquer tópico das disciplinas.
                     </p>
                     <button 
                         onClick={onChatbotClick} 
-                        className="mt-4 w-full bg-blue-600 text-white py-2 px-4 rounded-md font-semibold text-sm hover:bg-blue-700 transition-colors"
+                        className="mt-6 w-full py-2.5 bg-blue-900 dark:bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-amber-500 hover:text-blue-950 transition-all shadow-sm"
                     >
-                        Abrir Ferramenta
+                        Iniciar Conversa
                     </button>
                 </div>
 
-                {/* Resumo de Textos */}
-                <div className="bg-white dark:bg-slate-800/50 p-4 rounded-lg border border-gray-200 dark:border-slate-700 hover:shadow-lg hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-300 flex flex-col items-center">
-                    <SparklesIcon className="h-10 w-10 text-indigo-600 dark:text-indigo-400 mb-3" />
-                    <h3 className="font-bold text-lg text-gray-900 dark:text-white">Resumo de Textos</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 my-2 flex-grow">
-                        Cole qualquer texto e receba um resumo conciso e claro em segundos.
+                {/* Resumo */}
+                <div className="premium-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <SparklesIcon className="h-6 w-6 text-blue-900 dark:text-blue-400" />
+                    </div>
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white">Síntese de Texto</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 flex-grow leading-relaxed">
+                        Gere resumos executivos de artigos e materiais densos.
                     </p>
                     <button 
                         onClick={onSummaryClick}
-                        className="mt-4 w-full bg-indigo-600 text-white py-2 px-4 rounded-md font-semibold text-sm hover:bg-indigo-700 transition-colors"
+                        className="mt-6 w-full py-2.5 bg-blue-900 dark:bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-amber-500 hover:text-blue-950 transition-all shadow-sm"
                     >
-                        Abrir Ferramenta
+                        Resumir Agora
                     </button>
                 </div>
 
-                {/* Tradutor Inteligente */}
-                <div className="bg-white dark:bg-slate-800/50 p-4 rounded-lg border border-gray-200 dark:border-slate-700 hover:shadow-lg hover:border-green-400 dark:hover:border-green-500 transition-all duration-300 flex flex-col items-center">
-                    <TranslateIcon className="h-10 w-10 text-green-600 dark:text-green-400 mb-3" />
-                    <h3 className="font-bold text-lg text-gray-900 dark:text-white">Tradutor Inteligente</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 my-2 flex-grow">
-                        Traduza materiais de estudo entre diversos idiomas com precisão.
+                {/* Tradutor */}
+                <div className="premium-card p-6 rounded-2xl flex flex-col items-center text-center group">
+                    <div className="w-12 h-12 bg-blue-50 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <TranslateIcon className="h-6 w-6 text-blue-900 dark:text-blue-400" />
+                    </div>
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white">Tradução Inteligente</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 flex-grow leading-relaxed">
+                        Tradutor focado em termos técnicos e contexto acadêmico.
                     </p>
                     <button 
                         onClick={onTranslateClick}
-                        className="mt-4 w-full bg-green-600 text-white py-2 px-4 rounded-md font-semibold text-sm hover:bg-green-700 transition-colors"
+                        className="mt-6 w-full py-2.5 bg-blue-900 dark:bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-amber-500 hover:text-blue-950 transition-all shadow-sm"
                     >
-                        Abrir Ferramenta
+                        Traduzir Texto
                     </button>
                 </div>
             </div>

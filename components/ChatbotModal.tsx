@@ -17,6 +17,7 @@ const skillsBySubject: Record<string, string[]> = {
     'HISTÓRIA': ['Resumir Períodos Históricos', 'Explicar Revoluções e Guerras', 'Analisar Fontes Históricas', 'Biografias de Personagens'],
     'SOCIOLOGIA': ['Definir Teorias Sociológicas', 'Analisar Movimentos Sociais', 'Explicar Desigualdade Social', 'Cultura e Indústria Cultural'],
     'FILOSOFIA': ['Comparar Filósofos', 'Explicar Correntes Filosóficas', 'Analisar Dilemas Éticos', 'Interpretar Alegorias e Mitos'],
+    'ENSINO RELIGIOSO': ['Explicar Tradições Religiosas', 'Analisar Mitos e Símbolos', 'Discutir Diversidade e Tolerância', 'História das Grandes Religiões'],
 };
 
 const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }) => {
@@ -123,7 +124,7 @@ const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }
                                 id="skill"
                                 value={selectedSkill}
                                 onChange={(e) => setSelectedSkill(e.target.value)}
-                                className="w-full p-2 border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50 text-gray-800 dark:text-gray-200 rounded-md focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-blue-500 focus:outline-none transition-colors duration-200"
+                                className="w-full p-2 border border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50 text-gray-800 dark:text-gray-200 rounded-md focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-blue-500 focus:outline-none transition-colors duration-200"
                                 disabled={availableSkills.length === 0}
                             >
                                 {availableSkills.map(skill => <option key={skill} value={skill}>{skill}</option>)}
@@ -135,7 +136,7 @@ const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }
                                 id="question"
                                 value={question}
                                 onChange={(e) => setQuestion(e.target.value)}
-                                placeholder="Ex: O que foi o Renascimento?"
+                                placeholder="Ex: O que é sincretismo religioso?"
                                 className="w-full p-2 border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50 text-gray-800 dark:text-gray-200 rounded-md h-24 resize-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-blue-500 focus:outline-none transition-colors duration-200"
                             />
                         </div>

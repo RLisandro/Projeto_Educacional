@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import type { QuizQuestion, QuizCollection, ContentCollection, ContentCategory, ContentItem, ContentItemType, Article } from '../types';
 import { EditIcon } from './icons/EditIcon';
 import { TrashIcon } from './icons/TrashIcon';
@@ -11,6 +11,7 @@ import { DocumentTextIcon } from './icons/DocumentTextIcon';
 import { QuestionMarkCircleIcon } from './icons/QuestionMarkCircleIcon';
 import { BookOpenIcon } from './icons/BookOpenIcon';
 import { WrenchScrewdriverIcon } from './icons/WrenchScrewdriverIcon';
+import { CloudUploadIcon } from './icons/CloudUploadIcon';
 
 interface AdminDashboardProps {
     isAdmin: boolean;
@@ -54,8 +55,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
     const [editingArticleIndex, setEditingArticleIndex] = useState<number | null>(null);
     const [isAddingArticle, setIsAddingArticle] = useState(false);
 
-
-    // Quiz handlers
+    // Handlers
     const handleSaveQuestion = (updatedQuestion: QuizQuestion) => {
         if (!selectedQuizTitle) return;
         setQuizzes(prev => {
@@ -75,7 +75,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
     };
 
     const handleDeleteQuestion = (index: number) => {
-        if (!selectedQuizTitle || !window.confirm("Tem certeza que deseja excluir esta pergunta?")) return;
+        if (!selectedQuizTitle || !window.confirm("Confirmar exclusão desta questão?")) return;
         setQuizzes(prev => {
             const subjectQuizzes = { ...prev[selectedQuizSubject] };
             subjectQuizzes[selectedQuizTitle] = subjectQuizzes[selectedQuizTitle].filter((_, i) => i !== index);
@@ -83,39 +83,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
         });
     };
 
-    // Content handlers
     const handleSaveContent = (item: ContentItem) => {
         setContent(prev => {
             const categoryItems = [...prev[selectedContentCategory]];
             const existingIndex = categoryItems.findIndex(i => i.id === item.id);
-            if (existingIndex > -1) {
-                categoryItems[existingIndex] = item;
-            } else {
-                categoryItems.push(item);
-            }
+            if (existingIndex > -1) categoryItems[existingIndex] = item;
+            else categoryItems.push(item);
             return { ...prev, [selectedContentCategory]: categoryItems };
         });
         setEditingContent(null);
         setIsAddingContent(false);
     };
 
-    const handleDeleteContent = (itemId: string) => {
-        if (!window.confirm("Tem certeza que deseja excluir este item?")) return;
-        setContent(prev => ({
-            ...prev,
-            [selectedContentCategory]: prev[selectedContentCategory].filter(item => item.id !== itemId),
-        }));
-    };
-
-    // Article handlers
     const handleSaveArticle = (article: Article) => {
         setArticles(prev => {
             const newArticles = [...prev];
-            if (editingArticleIndex !== null) {
-                newArticles[editingArticleIndex] = article;
-            } else {
-                newArticles.push(article);
-            }
+            if (editingArticleIndex !== null) newArticles[editingArticleIndex] = article;
+            else newArticles.push(article);
             return newArticles;
         });
         setEditingArticle(null);
@@ -123,93 +107,92 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
         setIsAddingArticle(false);
     };
 
-    const handleDeleteArticle = (index: number) => {
-        if (!window.confirm("Tem certeza que deseja excluir este artigo?")) return;
-        setArticles(prev => prev.filter((_, i) => i !== index));
-    };
-
-    // Reset Data Handler
     const handleResetData = () => {
-        if (window.confirm("ATENÇÃO: Isso irá apagar todas as alterações feitas (novos artigos, quizzes, etc) e restaurar o conteúdo original do site. Deseja continuar?")) {
+        if (window.confirm("Restaurar o site ao estado original de fábrica? Todas as alterações serão perdidas.")) {
             localStorage.clear();
             window.location.reload();
         }
     };
 
-    // RENDER FUNCTIONS
+    // Render Components
+    const renderMetricCard = (title: string, value: number, icon: React.ReactNode, colorClass: string) => (
+        <div className="bg-white dark:bg-slate-800 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4 sm:gap-5 transition-all active:scale-[0.98]">
+            <div className={`p-2 sm:p-3 rounded-xl bg-opacity-10 ${colorClass} bg-current flex-shrink-0`}>
+                {icon}
+            </div>
+            <div>
+                <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">{title}</p>
+                <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{value}</p>
+            </div>
+        </div>
+    );
+
     const renderDashboardHome = () => {
-        const totalQuizzes = Object.values(quizzes).reduce((acc: number, subject: QuizCollection) => acc + Object.keys(subject).length, 0);
-        const totalQuestions = Object.values(quizzes).reduce((acc: number, subject: QuizCollection) => acc + Object.values(subject).reduce((qAcc: number, q: QuizQuestion[]) => qAcc + q.length, 0), 0);
-        const contentCounts = Object.entries(content).map(([category, items]) => ({
-            category: category as ContentCategory,
-            count: (items as ContentItem[]).length
-        }));
+        const totalQuizzes = (Object.values(quizzes) as QuizCollection[]).reduce((acc: number, subject: QuizCollection) => acc + Object.keys(subject).length, 0);
+        const totalQuestions = (Object.values(quizzes) as QuizCollection[]).reduce((acc: number, subject: QuizCollection) => acc + (Object.values(subject) as QuizQuestion[][]).reduce((qAcc: number, q: QuizQuestion[]) => qAcc + q.length, 0), 0);
         const totalArticles = articles.length;
 
         return (
-            <div>
-                <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Visão Geral</h2>
-                    <button 
-                        onClick={handleResetData}
-                        className="text-red-600 hover:text-red-800 text-sm font-semibold underline"
-                    >
-                        Restaurar Dados de Fábrica
+            <div className="animate-fade-in space-y-6 sm:space-y-8">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-slate-200 dark:border-slate-800 pb-6 gap-4">
+                    <div>
+                        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Centro de Controle</h2>
+                        <p className="text-xs sm:text-sm text-slate-500 mt-1">Bem-vindo, Administrador. Gerencie sua base de dados.</p>
+                    </div>
+                    <button onClick={handleResetData} className="text-[10px] font-bold text-amber-600 hover:text-amber-700 uppercase tracking-widest flex items-center gap-2 px-3 py-1.5 bg-amber-50 dark:bg-amber-900/10 rounded-full">
+                         <i className="fa-solid fa-rotate-left"></i> Restaurar Fábrica
                     </button>
                 </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <div className="flex items-center">
-                            <BookOpenIcon className="h-10 w-10 text-purple-500" />
-                            <div className="ml-4">
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total de Artigos</p>
-                                <p className="text-2xl font-bold text-gray-900 dark:text-white">{totalArticles}</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <div className="flex items-center">
-                            <QuestionMarkCircleIcon className="h-10 w-10 text-blue-500" />
-                            <div className="ml-4">
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total de Quizzes</p>
-                                <p className="text-2xl font-bold text-gray-900 dark:text-white">{totalQuizzes}</p>
-                            </div>
-                        </div>
-                    </div>
-                     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                        <div className="flex items-center">
-                            <DocumentTextIcon className="h-10 w-10 text-green-500" />
-                            <div className="ml-4">
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total de Perguntas</p>
-                                <p className="text-2xl font-bold text-gray-900 dark:text-white">{totalQuestions}</p>
-                            </div>
-                        </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+                    {renderMetricCard("Artigos", totalArticles, <BookOpenIcon className="h-5 w-5 sm:h-6 sm:w-6 text-blue-600" />, "text-blue-600")}
+                    {renderMetricCard("Quizzes", totalQuizzes, <QuestionMarkCircleIcon className="h-5 w-5 sm:h-6 sm:w-6 text-amber-500" />, "text-amber-500")}
+                    <div className="col-span-2 lg:col-span-1">
+                        {renderMetricCard("Banco de Questões", totalQuestions, <DocumentTextIcon className="h-5 w-5 sm:h-6 sm:w-6 text-slate-500" />, "text-slate-500")}
                     </div>
                 </div>
-                <div className="mt-8">
-                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Itens de Conteúdo por Categoria</h3>
-                     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-                         <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-                             {contentCounts.map(({ category, count }) => (
-                                <li key={category} className="py-3 flex justify-between items-center">
-                                    <p className="font-semibold text-gray-700 dark:text-gray-300">{category}</p>
-                                    <p className="font-bold text-lg text-blue-600 dark:text-blue-400">{count}</p>
-                                </li>
-                            ))}
-                         </ul>
-                     </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mt-6">
+                    <div className="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h3 className="font-bold text-slate-900 dark:text-white mb-6 text-sm sm:text-base">Ações Rápidas</h3>
+                        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                            <button onClick={() => setManagementView('articles')} className="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-blue-400 transition-all text-left group">
+                                <PlusCircleIcon className="h-5 w-5 text-blue-600 mb-2 group-active:scale-110 transition-transform" />
+                                <p className="text-[10px] sm:text-xs font-bold text-slate-700 dark:text-slate-300">Novo Artigo</p>
+                            </button>
+                            <button onClick={() => setManagementView('content')} className="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-amber-400 transition-all text-left group">
+                                <CloudUploadIcon className="h-5 w-5 text-amber-500 mb-2 group-active:scale-110 transition-transform" />
+                                <p className="text-[10px] sm:text-xs font-bold text-slate-700 dark:text-slate-300">Postar Arquivo</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h3 className="font-bold text-slate-900 dark:text-white mb-4 text-sm sm:text-base">Status do Sistema</h3>
+                        <div className={`p-4 rounded-xl flex items-center justify-between ${isMaintenanceMode ? 'bg-amber-50 border border-amber-200' : 'bg-blue-50 border border-blue-200'}`}>
+                             <div>
+                                <p className="text-[10px] sm:text-xs font-bold text-slate-800">{isMaintenanceMode ? 'MODO MANUTENÇÃO' : 'SISTEMA ONLINE'}</p>
+                                <p className="text-[9px] sm:text-[10px] text-slate-600 mt-1">{isMaintenanceMode ? 'Privado para Admins.' : 'Visível para todos.'}</p>
+                             </div>
+                             <button 
+                                onClick={() => setMaintenanceMode(!isMaintenanceMode)}
+                                className={`px-4 py-2 rounded-lg font-bold text-[9px] sm:text-[10px] uppercase tracking-wider transition-all ${isMaintenanceMode ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-blue-900 text-white hover:bg-blue-800'}`}
+                             >
+                                Alternar
+                             </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         );
     };
-    
+
     const renderContentManagement = () => (
-        <div>
-            <div className="flex justify-between items-center mb-6">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Gerenciar Conteúdo</h2>
-                <button onClick={() => { setIsAddingContent(true); setEditingContent(null); }} className="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-md font-semibold hover:bg-green-600 transition-colors">
-                    <PlusCircleIcon className="h-5 w-5" /> Adicionar Conteúdo
+        <div className="animate-fade-in">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Materiais em {selectedContentCategory}</h2>
+                <button onClick={() => { setIsAddingContent(true); setEditingContent(null); }} className="w-full sm:w-auto bg-blue-900 text-white px-5 py-2.5 rounded-xl font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-blue-800 transition-all shadow-md">
+                    + Adicionar Material
                 </button>
             </div>
             {(isAddingContent || editingContent) ? (
@@ -219,126 +202,47 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
                     onCancel={() => { setIsAddingContent(false); setEditingContent(null); }}
                 />
             ) : (
-                <div className="space-y-4">
-                    {content[selectedContentCategory]?.map(item => (
-                        <div key={item.id} className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex justify-between items-center">
-                            <div>
-                                <p className="font-semibold">{item.title} <span className="text-xs font-normal bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded-full">{item.type}</span></p>
-                                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{item.description}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {content[selectedContentCategory]?.map((item, index) => (
+                        <div key={item.id} className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group h-full">
+                            <div className="flex items-start gap-3">
+                                <div className="w-10 h-10 bg-slate-50 dark:bg-slate-900 rounded-lg flex items-center justify-center flex-shrink-0 border border-slate-100 dark:border-slate-700 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-colors">
+                                    <DocumentTextIcon className={`h-5 w-5 ${item.type === 'PDF' ? 'text-red-400' : item.type === 'Vídeo' ? 'text-purple-400' : 'text-blue-400'}`} />
+                                </div>
+                                <div className="min-w-0 flex-grow">
+                                    <p className="font-bold text-slate-800 dark:text-slate-100 truncate text-sm">{item.title}</p>
+                                    <p className="text-[10px] text-slate-500 line-clamp-2 mt-1 leading-relaxed">{item.description}</p>
+                                </div>
                             </div>
-                            <div className="flex gap-2">
-                                <button onClick={() => setEditingContent(item)} className="p-2 text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-full"><EditIcon /></button>
-                                <button onClick={() => handleDeleteContent(item.id)} className="p-2 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-full"><TrashIcon /></button>
+                            <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-50 dark:border-slate-800">
+                                <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold text-blue-600 hover:text-blue-700 uppercase tracking-widest flex items-center gap-1.5">
+                                    <EyeIcon className="w-3.5 h-3.5" /> Abrir
+                                </a>
+                                <div className="flex gap-1">
+                                    <button onClick={() => setEditingContent(item)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/10 rounded-lg transition-all active:scale-90" title="Editar"><EditIcon className="w-4 h-4"/></button>
+                                    <button onClick={() => { if(window.confirm("Remover este item definitivamente?")) setContent(prev => ({...prev, [selectedContentCategory]: prev[selectedContentCategory].filter(i => i.id !== item.id)})); }} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-all active:scale-90" title="Excluir"><TrashIcon className="w-4 h-4"/></button>
+                                </div>
                             </div>
                         </div>
                     ))}
+                    {content[selectedContentCategory]?.length === 0 && (
+                        <div className="col-span-full text-center py-16 bg-slate-50/50 dark:bg-slate-900/50 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl">
+                             <DocumentTextIcon className="h-12 w-12 text-slate-300 dark:text-slate-700 mx-auto mb-4" />
+                             <p className="text-slate-400 text-sm font-medium">Esta prateleira está vazia.</p>
+                             <button onClick={() => setIsAddingContent(true)} className="mt-4 text-xs font-bold text-blue-600 hover:underline uppercase tracking-widest">Adicionar Primeiro Item</button>
+                        </div>
+                    )}
                 </div>
             )}
         </div>
     );
 
-    const renderQuizManagement = () => (
-      selectedQuizTitle ? renderQuestionList() : renderQuizList()
-    );
-
-    const renderQuizList = () => {
-         const currentSubjectQuizzes = quizzes[selectedQuizSubject] || {};
-        const quizTitles = Object.keys(currentSubjectQuizzes);
-
-        return (
-            <div>
-                 <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Quizzes de {selectedQuizSubject}</h2>
-                    <button onClick={() => {
-                        const newQuizTitle = prompt("Digite o nome do novo quiz:");
-                        if (newQuizTitle && newQuizTitle.trim() !== "") {
-                            setQuizzes(prev => {
-                                const subjectQuizzes = { ...prev[selectedQuizSubject] };
-                                if (subjectQuizzes[newQuizTitle]) {
-                                    alert("Um quiz com este nome já existe."); return prev;
-                                }
-                                subjectQuizzes[newQuizTitle] = [];
-                                return { ...prev, [selectedQuizSubject]: subjectQuizzes };
-                            });
-                        }
-                    }} className="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-md font-semibold hover:bg-green-600 transition-colors">
-                        <PlusCircleIcon className="h-5 w-5" /> Adicionar Quiz
-                    </button>
-                </div>
-                <div className="space-y-4">
-                    {quizTitles.map((title) => (
-                        <div key={title} className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex justify-between items-center">
-                            <div>
-                                <p className="font-semibold">{title}</p>
-                                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{currentSubjectQuizzes[title].length} perguntas</p>
-                            </div>
-                            <div className="flex gap-2">
-                                <button onClick={() => setSelectedQuizTitle(title)} className="p-2 text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-full" title="Editar perguntas"><EditIcon /></button>
-                                <button onClick={() => {
-                                    if (window.confirm(`Tem certeza que deseja excluir o quiz "${title}" e todas as suas perguntas?`)) {
-                                        setQuizzes(prev => {
-                                            const subjectQuizzes = { ...prev[selectedQuizSubject] };
-                                            delete subjectQuizzes[title];
-                                            return { ...prev, [selectedQuizSubject]: subjectQuizzes };
-                                        });
-                                    }
-                                }} className="p-2 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-full" title="Excluir quiz"><TrashIcon /></button>
-                            </div>
-                        </div>
-                    ))}
-                    {quizTitles.length === 0 && <p>Nenhum quiz encontrado para esta matéria.</p>}
-                </div>
-            </div>
-        );
-    };
-
-    const renderQuestionList = () => {
-        if (!selectedQuizTitle) return null;
-        const questions = quizzes[selectedQuizSubject][selectedQuizTitle] || [];
-
-        return (
-            <div>
-                <div className="flex justify-between items-center mb-6">
-                    <div>
-                        <button onClick={() => setSelectedQuizTitle(null)} className="text-sm text-blue-600 dark:text-blue-400 hover:underline mb-2">&larr; Voltar para a lista de quizzes</button>
-                        <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Editando Quiz: {selectedQuizTitle}</h2>
-                    </div>
-                    <button onClick={() => { setIsAddingQuestion(true); setEditingQuestionIndex(null); setEditingQuestion({ question: '', options: ['', '', '', ''], correctAnswer: '' });}} className="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-md font-semibold hover:bg-green-600 transition-colors">
-                        <PlusCircleIcon className="h-5 w-5" /> Adicionar Pergunta
-                    </button>
-                </div>
-                 {(editingQuestion || isAddingQuestion) ? (
-                    <EditQuizForm 
-                        questionData={editingQuestion!} 
-                        onSave={handleSaveQuestion} 
-                        onCancel={() => { setEditingQuestion(null); setEditingQuestionIndex(null); setIsAddingQuestion(false);}}
-                    />
-                ) : (
-                    <div className="space-y-4">
-                        {questions.map((q, index) => (
-                            <div key={index} className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex justify-between items-center">
-                                <div>
-                                    <p className="font-semibold">{index + 1}. {q.question}</p>
-                                    <p className="text-sm text-green-600 dark:text-green-400 mt-1">Resposta: {q.correctAnswer}</p>
-                                </div>
-                                <div className="flex gap-2">
-                                    <button onClick={() => { setEditingQuestion(q); setEditingQuestionIndex(index); }} className="p-2 text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-full"><EditIcon /></button>
-                                    <button onClick={() => handleDeleteQuestion(index)} className="p-2 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-full"><TrashIcon /></button>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                 )}
-            </div>
-        );
-    };
-
     const renderArticleManagement = () => (
-        <div>
-             <div className="flex justify-between items-center mb-6">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Gerenciar Artigos</h2>
-                <button onClick={() => { setIsAddingArticle(true); setEditingArticle(null); }} className="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-md font-semibold hover:bg-green-600 transition-colors">
-                    <PlusCircleIcon className="h-5 w-5" /> Adicionar Artigo
+        <div className="animate-fade-in">
+             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Gestão de Artigos</h2>
+                <button onClick={() => { setIsAddingArticle(true); setEditingArticle(null); }} className="w-full sm:w-auto bg-blue-900 text-white px-5 py-2.5 rounded-xl font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-blue-800 transition-all shadow-md">
+                    + Criar Artigo
                 </button>
             </div>
              {(isAddingArticle || editingArticle) ? (
@@ -348,23 +252,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
                     onCancel={() => { setIsAddingArticle(false); setEditingArticle(null); setEditingArticleIndex(null); }}
                 />
              ) : (
-                 <div className="space-y-4">
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                      {articles.map((article, index) => (
-                         <div key={index} className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex justify-between items-center">
-                             <div className="flex items-center gap-4">
+                         <div key={index} className="bg-white dark:bg-slate-800 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all group">
+                             <div className="flex gap-4">
                                  <img 
                                     src={Array.isArray(article.imageUrl) ? article.imageUrl[0] : article.imageUrl} 
-                                    alt={article.title} 
-                                    className="w-16 h-16 object-cover rounded-md"
+                                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-xl border border-slate-100 dark:border-slate-800 flex-shrink-0"
+                                    alt=""
                                  />
-                                 <div>
-                                     <p className="font-semibold">{article.title}</p>
-                                     <span className="text-xs bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-2 py-0.5 rounded-full">{article.category}</span>
+                                 <div className="flex-grow min-w-0">
+                                     <p className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white line-clamp-2 leading-tight">{article.title}</p>
+                                     <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest bg-slate-100 dark:bg-slate-900 text-slate-500 px-2 py-0.5 rounded-md mt-1 inline-block">{article.category}</span>
+                                     <div className="flex gap-3 mt-2 sm:mt-3">
+                                         <button onClick={() => { setEditingArticle(article); setEditingArticleIndex(index); }} className="text-[10px] font-bold text-blue-600 uppercase tracking-tighter hover:underline active:scale-95">Editar</button>
+                                         <button onClick={() => { if(window.confirm("Excluir artigo?")) setArticles(prev => prev.filter((_, i) => i !== index)); }} className="text-[10px] font-bold text-red-500 uppercase tracking-tighter hover:underline active:scale-95">Excluir</button>
+                                     </div>
                                  </div>
-                             </div>
-                             <div className="flex gap-2">
-                                 <button onClick={() => { setEditingArticle(article); setEditingArticleIndex(index); }} className="p-2 text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-full"><EditIcon /></button>
-                                 <button onClick={() => handleDeleteArticle(index)} className="p-2 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-full"><TrashIcon /></button>
                              </div>
                          </div>
                      ))}
@@ -373,245 +277,333 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isAdmin, isMaintenanceM
         </div>
     );
 
-    const renderMainContent = () => {
-        switch(managementView) {
-            case 'dashboard': return renderDashboardHome();
-            case 'quizzes': return renderQuizManagement();
-            case 'content': return renderContentManagement();
-            case 'articles': return renderArticleManagement();
-            default: return renderDashboardHome();
+    const renderQuizManagement = () => {
+        if (selectedQuizTitle) {
+            const questions = quizzes[selectedQuizSubject][selectedQuizTitle] || [];
+            return (
+                <div className="animate-fade-in">
+                    <div className="flex flex-col sm:flex-row justify-between items-start mb-6 sm:mb-8 gap-4">
+                        <div className="w-full">
+                            <button onClick={() => setSelectedQuizTitle(null)} className="text-[9px] sm:text-[10px] font-bold text-slate-400 hover:text-blue-600 uppercase tracking-widest flex items-center gap-1 mb-2 bg-slate-50 dark:bg-slate-900 px-2 py-1 rounded-md w-fit">
+                                <i className="fa-solid fa-arrow-left"></i> Voltar
+                            </button>
+                            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white truncate">Questões: {selectedQuizTitle}</h2>
+                        </div>
+                        <button onClick={() => { setIsAddingQuestion(true); setEditingQuestionIndex(null); setEditingQuestion({ question: '', options: ['', '', '', ''], correctAnswer: '' });}} className="w-full sm:w-auto bg-blue-900 text-white px-5 py-2.5 rounded-xl font-bold text-[10px] sm:text-xs hover:bg-blue-800 transition-all shadow-md">
+                            Nova Pergunta
+                        </button>
+                    </div>
+                    {(editingQuestion || isAddingQuestion) ? (
+                        <EditQuizForm 
+                            questionData={editingQuestion!} 
+                            onSave={handleSaveQuestion} 
+                            onCancel={() => { setEditingQuestion(null); setEditingQuestionIndex(null); setIsAddingQuestion(false);}}
+                        />
+                    ) : (
+                        <div className="space-y-3 sm:space-y-4">
+                            {questions.map((q, index) => (
+                                <div key={index} className="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex justify-between items-center group">
+                                    <div className="max-w-[80%] pr-2 min-w-0">
+                                        <p className="text-[9px] sm:text-[10px] font-bold text-amber-500 uppercase mb-1">Questão {index + 1}</p>
+                                        <p className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base truncate">{q.question}</p>
+                                        <p className="text-[10px] sm:text-xs text-slate-500 mt-1 italic truncate">R: {q.correctAnswer}</p>
+                                    </div>
+                                    <div className="flex gap-1">
+                                        <button onClick={() => { setEditingQuestion(q); setEditingQuestionIndex(index); }} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg active:scale-110"><EditIcon className="w-5 h-5"/></button>
+                                        <button onClick={() => handleDeleteQuestion(index)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg active:scale-110"><TrashIcon className="w-5 h-5"/></button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            );
         }
+
+        const currentSubjectQuizzes = quizzes[selectedQuizSubject] || {};
+        const quizTitles = Object.keys(currentSubjectQuizzes);
+
+        return (
+            <div className="animate-fade-in">
+                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Quizzes de {selectedQuizSubject}</h2>
+                    <button onClick={() => {
+                        const newQuizTitle = prompt("Nome do novo quiz:");
+                        if (newQuizTitle && newQuizTitle.trim()) {
+                            setQuizzes(prev => {
+                                const subjectQuizzes = { ...prev[selectedQuizSubject] };
+                                if (subjectQuizzes[newQuizTitle]) { alert("Este quiz já existe."); return prev; }
+                                subjectQuizzes[newQuizTitle] = [];
+                                return { ...prev, [selectedQuizSubject]: subjectQuizzes };
+                            });
+                        }
+                    }} className="w-full sm:w-auto bg-blue-900 text-white px-5 py-2.5 rounded-xl font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-blue-800 transition-all shadow-md">
+                        + Criar Novo Quiz
+                    </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {quizTitles.map((title) => (
+                        <div key={title} className="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex justify-between items-center hover:border-amber-300 transition-all group">
+                            <div className="min-w-0 pr-2">
+                                <p className="font-bold text-slate-900 dark:text-white text-sm sm:text-base truncate">{title}</p>
+                                <p className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase tracking-wider">{currentSubjectQuizzes[title].length} Perguntas</p>
+                            </div>
+                            <div className="flex gap-1">
+                                <button onClick={() => setSelectedQuizTitle(title)} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg active:scale-110" title="Editar"><EditIcon className="w-5 h-5"/></button>
+                                <button onClick={() => { if(window.confirm(`Excluir o quiz "${title}"?`)) setQuizzes(prev => { const s = {...prev[selectedQuizSubject]}; delete s[title]; return {...prev, [selectedQuizSubject]: s}; }); }} className="p-2 text-red-500 hover:bg-red-50 rounded-lg active:scale-110" title="Excluir"><TrashIcon className="w-5 h-5"/></button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
     };
-    
 
     return (
-        <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
-            <header className="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-20">
-                <div className="container mx-auto px-4 h-16 flex justify-between items-center">
-                    <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2">
-                             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="logoGradientLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#2563eb" /><stop offset="100%" stopColor="#ea580c" /></linearGradient>
-                                    <linearGradient id="logoGradientDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#60a5fa" /><stop offset="100%" stopColor="#fb923c" /></linearGradient>
-                                </defs>
-                                <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" className="fill-[url(#logoGradientLight)] dark:fill-[url(#logoGradientDark)]" />
-                            </svg>
-                            <span className="text-xl font-bold text-gradient">Portal do Gestor</span>
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col font-sans overflow-x-hidden">
+            {/* Header Administrativo */}
+            <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 h-16 sticky top-0 z-40 px-4 sm:px-6 flex items-center justify-between shadow-sm">
+                <div className="flex items-center gap-4 sm:gap-6">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <div className="w-8 h-8 bg-blue-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i className="fa-solid fa-screwdriver-wrench text-white text-sm"></i>
                         </div>
-                        <nav className="hidden md:flex items-center gap-2">
-                           <button onClick={() => setManagementView('dashboard')} className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold transition-colors ${managementView === 'dashboard' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
-                               <ChartBarIcon className="h-5 w-5" />
-                               Dashboard
-                           </button>
-                           <button onClick={() => setManagementView('articles')} className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold transition-colors ${managementView === 'articles' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
-                               <BookOpenIcon className="h-5 w-5" />
-                               Artigos
-                           </button>
-                           <button onClick={() => setManagementView('quizzes')} className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold transition-colors ${managementView === 'quizzes' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
-                               <QuestionMarkCircleIcon className="h-5 w-5" />
-                               Quizzes
-                           </button>
-                           <button onClick={() => setManagementView('content')} className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold transition-colors ${managementView === 'content' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
-                               <DocumentTextIcon className="h-5 w-5" />
-                               Conteúdo
-                           </button>
-                        </nav>
-                    </div>
-                     <div className="flex items-center gap-4">
-                        <button 
-                            onClick={() => setMaintenanceMode(!isMaintenanceMode)}
-                            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
-                                isMaintenanceMode 
-                                ? 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800' 
-                                : 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800'
-                            }`}
-                            title={isMaintenanceMode ? "Site em modo de manutenção (Apenas Admin vê o painel)" : "Site Online"}
-                        >
-                            <WrenchScrewdriverIcon className="h-4 w-4" />
-                            {isMaintenanceMode ? 'Manutenção ATIVA' : 'Site Online'}
-                        </button>
-                        <a href="/" target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <EyeIcon className="h-5 w-5" /> Ver Site
-                        </a>
-                        <button onClick={onLogout} className="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors">
-                            <LogoutIcon className="h-5 w-5" /> Sair
-                        </button>
+                        <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight truncate max-w-[120px] sm:max-w-none">Gestão<span className="text-amber-500 font-light">E</span>Mais</h1>
                     </div>
                 </div>
+
+                <div className="flex items-center gap-2 sm:gap-4">
+                    <button 
+                        onClick={() => setMaintenanceMode(!isMaintenanceMode)}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider border transition-all ${
+                            isMaintenanceMode 
+                            ? 'bg-amber-500 text-white border-amber-600' 
+                            : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                        }`}
+                    >
+                        <WrenchScrewdriverIcon className="h-3 w-3" />
+                        <span className="hidden xs:inline">Maint: {isMaintenanceMode ? 'ON' : 'OFF'}</span>
+                    </button>
+                    <div className="h-6 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+                    <button onClick={onLogout} className="flex items-center gap-1 text-slate-500 hover:text-red-500 transition-colors p-2 active:bg-red-50 dark:active:bg-red-900/20 rounded-lg">
+                        <LogoutIcon className="h-5 w-5" />
+                        <span className="text-[10px] font-bold uppercase tracking-widest hidden md:inline">Sair</span>
+                    </button>
+                </div>
             </header>
-            <div className="flex flex-1">
-                {managementView !== 'dashboard' && (
-                     <aside className="w-64 bg-white dark:bg-gray-800 shadow-md p-4 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto">
-                        <h3 className="px-2 text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-                            {managementView === 'quizzes' ? 'Matérias' : (managementView === 'articles' ? 'Opções' : 'Categorias')}
-                        </h3>
-                        {managementView === 'quizzes' && quizSubjects.map(subject => (
-                            <button key={subject} onClick={() => { setSelectedQuizSubject(subject); setSelectedQuizTitle(null);}} className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium transition-colors ${selectedQuizSubject === subject ? 'bg-blue-600 text-white' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
-                                {subject}
-                            </button>
-                        ))}
-                         {managementView === 'content' && contentCategories.map(cat => (
-                            <button key={cat} onClick={() => setSelectedContentCategory(cat)} className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium transition-colors ${selectedContentCategory === cat ? 'bg-blue-600 text-white' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
-                                {cat}
-                            </button>
-                        ))}
-                         {managementView === 'articles' && (
-                             <button className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium transition-colors bg-blue-600 text-white`}>
-                                 Todos os Artigos
-                             </button>
-                         )}
-                    </aside>
-                )}
-                 <main className="flex-1 p-8 overflow-y-auto">
-                    {renderMainContent()}
+
+            <div className="flex flex-1 overflow-hidden relative">
+                <aside className="w-64 bg-slate-900 text-slate-400 p-4 hidden md:flex flex-col gap-1 overflow-y-auto">
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4 mt-2 px-3">Menu Principal</p>
+                    <button onClick={() => setManagementView('dashboard')} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${managementView === 'dashboard' ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/40' : 'hover:bg-slate-800 hover:text-white'}`}>
+                        <ChartBarIcon className="h-5 w-5" /> Dashboard
+                    </button>
+                    <button onClick={() => setManagementView('articles')} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${managementView === 'articles' ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/40' : 'hover:bg-slate-800 hover:text-white'}`}>
+                        <BookOpenIcon className="h-5 w-5" /> Artigos
+                    </button>
+                    <button onClick={() => setManagementView('quizzes')} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${managementView === 'quizzes' ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/40' : 'hover:bg-slate-800 hover:text-white'}`}>
+                        <QuestionMarkCircleIcon className="h-5 w-5" /> Quizzes
+                    </button>
+                    <button onClick={() => setManagementView('content')} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${managementView === 'content' ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/40' : 'hover:bg-slate-800 hover:text-white'}`}>
+                        <DocumentTextIcon className="h-5 w-5" /> Materiais
+                    </button>
+                    <div className="my-6 border-t border-slate-800 mx-3"></div>
+                    {managementView === 'quizzes' && (
+                        <>
+                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-3">Disciplinas</p>
+                            {quizSubjects.map(subject => (
+                                <button key={subject} onClick={() => { setSelectedQuizSubject(subject); setSelectedQuizTitle(null);}} className={`w-full text-left px-4 py-2 text-xs rounded-lg transition-all border-l-2 ${selectedQuizSubject === subject ? 'bg-slate-800 text-amber-500 border-amber-500 font-bold' : 'border-transparent hover:text-white'}`}>
+                                    {subject}
+                                </button>
+                            ))}
+                        </>
+                    )}
+                    {managementView === 'content' && (
+                        <>
+                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2 px-3">Categorias</p>
+                            {contentCategories.map(cat => (
+                                <button key={cat} onClick={() => setSelectedContentCategory(cat)} className={`w-full text-left px-4 py-2 text-xs rounded-lg transition-all border-l-2 ${selectedContentCategory === cat ? 'bg-slate-800 text-amber-500 border-amber-500 font-bold' : 'border-transparent hover:text-white'}`}>
+                                    {cat}
+                                </button>
+                            ))}
+                        </>
+                    )}
+                </aside>
+                <div className="md:hidden fixed bottom-0 left-0 w-full bg-slate-900 text-slate-400 border-t border-slate-800 z-50 flex justify-around p-2">
+                    <button onClick={() => setManagementView('dashboard')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors ${managementView === 'dashboard' ? 'text-blue-400' : ''}`}>
+                        <ChartBarIcon className="h-5 w-5" />
+                        <span className="text-[8px] font-bold uppercase">Home</span>
+                    </button>
+                    <button onClick={() => setManagementView('articles')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors ${managementView === 'articles' ? 'text-blue-400' : ''}`}>
+                        <BookOpenIcon className="h-5 w-5" />
+                        <span className="text-[8px] font-bold uppercase">Artigos</span>
+                    </button>
+                    <button onClick={() => setManagementView('quizzes')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors ${managementView === 'quizzes' ? 'text-blue-400' : ''}`}>
+                        <QuestionMarkCircleIcon className="h-5 w-5" />
+                        <span className="text-[8px] font-bold uppercase">Quizzes</span>
+                    </button>
+                    <button onClick={() => setManagementView('content')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors ${managementView === 'content' ? 'text-blue-400' : ''}`}>
+                        <DocumentTextIcon className="h-5 w-5" />
+                        <span className="text-[8px] font-bold uppercase">Materiais</span>
+                    </button>
+                </div>
+                <main className="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 mb-16 md:mb-0">
+                    <div className="max-w-5xl mx-auto">
+                        {managementView === 'dashboard' && renderDashboardHome()}
+                        {managementView === 'quizzes' && renderQuizManagement()}
+                        {managementView === 'content' && renderContentManagement()}
+                        {managementView === 'articles' && renderArticleManagement()}
+                    </div>
                 </main>
             </div>
         </div>
     );
 };
 
-// Edit forms
-interface EditQuizFormProps { questionData: QuizQuestion; onSave: (q: QuizQuestion) => void; onCancel: () => void; }
-const EditQuizForm: React.FC<EditQuizFormProps> = ({ questionData, onSave, onCancel }) => {
+const EditQuizForm: React.FC<{ questionData: QuizQuestion; onSave: (q: QuizQuestion) => void; onCancel: () => void; }> = ({ questionData, onSave, onCancel }) => {
     const [question, setQuestion] = useState(questionData.question);
     const [options, setOptions] = useState(questionData.options);
     const [correctAnswer, setCorrectAnswer] = useState(questionData.correctAnswer);
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!correctAnswer || !options.includes(correctAnswer)) {
-            alert("A resposta correta deve ser uma das opções."); return;
-        }
-        onSave({ question, options, correctAnswer });
-    };
-
     return (
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
-            <h3 className="text-xl font-bold mb-4">{questionData.question ? 'Editar Pergunta' : 'Adicionar Nova Pergunta'}</h3>
+        <form onSubmit={(e) => { e.preventDefault(); onSave({ question, options, correctAnswer }); }} className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 sm:space-y-5 animate-fade-in">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-b pb-3 border-slate-100 dark:border-slate-800">Editor de Questão</h3>
             <div className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium mb-1">Pergunta</label>
-                    <input type="text" value={question} onChange={e => setQuestion(e.target.value)} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md" />
+                    <label className="block text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase mb-2">Enunciado</label>
+                    <textarea value={question} onChange={e => setQuestion(e.target.value)} required className="w-full p-3 bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none" rows={3} />
                 </div>
-                {options.map((opt, index) => (
-                    <div key={index}>
-                        <label className="block text-sm font-medium mb-1">Opção {index + 1}</label>
-                        <input type="text" value={opt} onChange={e => { const newO = [...options]; newO[index] = e.target.value; setOptions(newO);}} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md" />
-                    </div>
-                ))}
-                 <div>
-                    <label className="block text-sm font-medium mb-1">Resposta Correta</label>
-                     <select value={correctAnswer} onChange={e => setCorrectAnswer(e.target.value)} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md">
-                        <option value="" disabled>Selecione a resposta correta</option>
-                        {options.map((opt, index) => ( opt.trim() && <option key={index} value={opt}>{opt}</option>))}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {options.map((opt, index) => (
+                        <div key={index}>
+                             <label className="block text-[9px] font-bold text-slate-400 uppercase mb-1">Opção {index + 1}</label>
+                             <input type="text" value={opt} onChange={e => { const newO = [...options]; newO[index] = e.target.value; setOptions(newO);}} required className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-slate-50 dark:border-slate-800">
+                <button type="button" onClick={onCancel} className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-[10px] sm:text-[11px] uppercase tracking-widest text-slate-500 hover:bg-slate-50 active:bg-slate-100">Cancelar</button>
+                <button type="submit" className="w-full sm:w-auto px-8 py-2.5 bg-blue-900 text-white rounded-xl font-bold text-[10px] sm:text-[11px] uppercase tracking-widest hover:bg-blue-800 shadow-lg active:scale-95">Salvar Questão</button>
+            </div>
+        </form>
+    );
+};
+
+const EditContentForm: React.FC<{ itemData: ContentItem; onSave: (item: ContentItem) => void; onCancel: () => void; }> = ({ itemData, onSave, onCancel }) => {
+    const [item, setItem] = useState(itemData);
+    const [uploadMode, setUploadMode] = useState<'url' | 'file'>(itemData.url.startsWith('data:') ? 'file' : 'url');
+    const [fileName, setFileName] = useState<string>(itemData.url.startsWith('data:') ? 'Arquivo já cadastrado' : '');
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const contentTypes: ContentItemType[] = ['PDF', 'Vídeo', 'Apresentação', 'Exercício', 'Link'];
+
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            setFileName(file.name);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setItem({ ...item, url: reader.result as string });
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    return (
+        <form onSubmit={(e) => { e.preventDefault(); onSave(item); }} className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 animate-fade-in-scale">
+             <div className="flex items-center justify-between border-b border-slate-50 dark:border-slate-800 pb-4">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Gerenciar Material</h3>
+                <div className="flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl">
+                    <button type="button" onClick={() => setUploadMode('url')} className={`px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${uploadMode === 'url' ? 'bg-white dark:bg-slate-800 text-blue-600 shadow-sm' : 'text-slate-400'}`}>Link URL</button>
+                    <button type="button" onClick={() => setUploadMode('file')} className={`px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${uploadMode === 'file' ? 'bg-white dark:bg-slate-800 text-amber-600 shadow-sm' : 'text-slate-400'}`}>Upload Local</button>
+                </div>
+             </div>
+
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="md:col-span-2">
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Título do Material</label>
+                    <input type="text" value={item.title} onChange={e => setItem({...item, title: e.target.value})} required className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Ex: Guia do Ensino Religioso" />
+                </div>
+                
+                <div>
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Tipo de Mídia</label>
+                    <select value={item.type} onChange={e => setItem({...item, type: e.target.value as ContentItemType})} className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 outline-none appearance-none cursor-pointer">
+                        {contentTypes.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
                 </div>
+
+                <div>
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{uploadMode === 'url' ? 'Endereço (URL)' : 'Arquivo do Computador'}</label>
+                    {uploadMode === 'url' ? (
+                        <input type="text" value={item.url} onChange={e => setItem({...item, url: e.target.value})} required className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="https://exemplo.com/doc.pdf" />
+                    ) : (
+                        <div 
+                            onClick={() => fileInputRef.current?.click()}
+                            className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-center cursor-pointer hover:border-amber-400 transition-all active:bg-slate-100 flex items-center gap-3"
+                        >
+                            <div className={`p-2 rounded-lg ${fileName ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>
+                                <CloudUploadIcon className="h-5 w-5" />
+                            </div>
+                            <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 truncate flex-grow text-left">
+                                {fileName || 'Selecionar Arquivo'}
+                            </p>
+                            <input ref={fileInputRef} type="file" className="hidden" onChange={handleFileChange} />
+                        </div>
+                    )}
+                </div>
+
+                <div className="md:col-span-2">
+                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Descrição Resumida</label>
+                    <textarea value={item.description} onChange={e => setItem({...item, description: e.target.value})} required className="w-full p-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm h-24 focus:ring-2 focus:ring-blue-500 outline-none transition-all resize-none" placeholder="Breve explicação sobre o conteúdo do material..." />
+                </div>
             </div>
-            <div className="flex justify-end gap-4 mt-6">
-                <button type="button" onClick={onCancel} className="bg-gray-200 dark:bg-gray-600 px-4 py-2 rounded-md font-semibold hover:bg-gray-300 dark:hover:bg-gray-500">Cancelar</button>
-                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-700">Salvar</button>
+
+            <div className="flex flex-col sm:flex-row justify-end gap-3 pt-6 border-t border-slate-50 dark:border-slate-800">
+                <button type="button" onClick={onCancel} className="px-8 py-3 rounded-2xl font-bold text-[10px] uppercase tracking-widest text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Cancelar</button>
+                <button type="submit" className="px-10 py-3 bg-blue-900 text-white rounded-2xl font-bold text-[10px] uppercase tracking-widest hover:bg-blue-800 shadow-xl shadow-blue-900/20 active:scale-95 transition-all">Publicar Material</button>
             </div>
         </form>
     );
 };
 
-interface EditContentFormProps { itemData: ContentItem; onSave: (item: ContentItem) => void; onCancel: () => void; }
-const EditContentForm: React.FC<EditContentFormProps> = ({ itemData, onSave, onCancel }) => {
-    const [item, setItem] = useState(itemData);
-    const contentTypes: ContentItemType[] = ['PDF', 'Vídeo', 'Apresentação', 'Exercício', 'Link'];
-    
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        setItem({ ...item, [e.target.name]: e.target.value });
+const EditArticleForm: React.FC<{ articleData: Article; onSave: (article: Article) => void; onCancel: () => void; }> = ({ articleData, onSave, onCancel }) => {
+    const [article, setArticle] = useState({...articleData, imageUrl: Array.isArray(articleData.imageUrl) ? articleData.imageUrl.join(', ') : articleData.imageUrl});
+    const [uploadMode, setUploadMode] = useState<'url' | 'file'>('url');
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const subjects = ['HISTÓRIA', 'GEOGRAFIA', 'SOCIOLOGIA', 'FILOSOFIA', 'ENSINO RELIGIOSO'];
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => { setArticle({ ...article, imageUrl: reader.result as string }); };
+            reader.readAsDataURL(file);
+        }
     };
-
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        onSave(item);
+        const urls = article.imageUrl.split(',').map(url => url.trim()).filter(url => url !== '');
+        onSave({ ...article, imageUrl: urls.length > 1 ? urls : urls[0] || '' });
     };
-
     return (
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
-             <h3 className="text-xl font-bold mb-4">{itemData.title ? 'Editar Conteúdo' : 'Adicionar Novo Conteúdo'}</h3>
-             <div className="space-y-4">
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 sm:space-y-5 animate-fade-in">
+             <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white border-b pb-3 border-slate-100 dark:border-slate-800">Editor de Artigo</h3>
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label htmlFor="title" className="block text-sm font-medium mb-1">Título</label>
-                    <input id="title" name="title" type="text" value={item.title} onChange={handleChange} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md" />
+                    <label className="block text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase mb-2">Título</label>
+                    <input type="text" value={article.title} onChange={e => setArticle({...article, title: e.target.value})} required className="w-full p-3 bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
                 </div>
-                 <div>
-                    <label htmlFor="description" className="block text-sm font-medium mb-1">Descrição</label>
-                    <textarea id="description" name="description" value={item.description} onChange={handleChange} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md h-24" />
-                </div>
-                 <div className="grid grid-cols-2 gap-4">
-                     <div>
-                        <label htmlFor="type" className="block text-sm font-medium mb-1">Tipo de Conteúdo</label>
-                        <select id="type" name="type" value={item.type} onChange={handleChange} className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md">
-                            {contentTypes.map(t => <option key={t} value={t}>{t}</option>)}
-                        </select>
-                    </div>
-                     <div>
-                        <label htmlFor="url" className="block text-sm font-medium mb-1">URL (Link do arquivo ou vídeo)</label>
-                        <input id="url" name="url" type="text" value={item.url} onChange={handleChange} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md" placeholder="https://..." />
-                    </div>
-                 </div>
-            </div>
-            <div className="flex justify-end gap-4 mt-6">
-                <button type="button" onClick={onCancel} className="bg-gray-200 dark:bg-gray-600 px-4 py-2 rounded-md font-semibold hover:bg-gray-300 dark:hover:bg-gray-500">Cancelar</button>
-                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-700">Salvar</button>
-            </div>
-        </form>
-    );
-};
-
-interface EditArticleFormProps { articleData: Article; onSave: (article: Article) => void; onCancel: () => void; }
-const EditArticleForm: React.FC<EditArticleFormProps> = ({ articleData, onSave, onCancel }) => {
-    const [title, setTitle] = useState(articleData.title);
-    const [summary, setSummary] = useState(articleData.summary);
-    const [category, setCategory] = useState(articleData.category || 'HISTÓRIA');
-    // For editing, we join arrays into a string. For saving, we split them back.
-    const [imageUrl, setImageUrl] = useState(Array.isArray(articleData.imageUrl) ? articleData.imageUrl.join(', ') : articleData.imageUrl);
-    
-    const subjects = ['HISTÓRIA', 'GEOGRAFIA', 'SOCIOLOGIA', 'FILOSOFIA'];
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Check if multiple URLs are provided (separated by comma)
-        const urls = imageUrl.split(',').map(url => url.trim()).filter(url => url !== '');
-        const finalImage = urls.length > 1 ? urls : urls[0] || '';
-        
-        onSave({ title, summary, category, imageUrl: finalImage });
-    };
-
-    return (
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
-             <h3 className="text-xl font-bold mb-4">{articleData.title ? 'Editar Artigo' : 'Adicionar Novo Artigo'}</h3>
-             <div className="space-y-4">
                 <div>
-                    <label htmlFor="article-title" className="block text-sm font-medium mb-1">Título</label>
-                    <input id="article-title" type="text" value={title} onChange={e => setTitle(e.target.value)} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md" />
-                </div>
-                 <div>
-                    <label htmlFor="article-category" className="block text-sm font-medium mb-1">Matéria</label>
-                    <select id="article-category" value={category} onChange={e => setCategory(e.target.value)} className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md">
+                    <label className="block text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase mb-2">Disciplina</label>
+                    <select value={article.category} onChange={e => setArticle({...article, category: e.target.value})} className="w-full p-3 bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none appearance-none">
                         {subjects.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                 </div>
-                 <div>
-                    <label htmlFor="article-summary" className="block text-sm font-medium mb-1">Resumo</label>
-                    <textarea id="article-summary" value={summary} onChange={e => setSummary(e.target.value)} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md h-24" />
-                </div>
-                 <div>
-                    <label htmlFor="article-image" className="block text-sm font-medium mb-1">URL da Imagem (separe por vírgula para múltiplas)</label>
-                    <input id="article-image" type="text" value={imageUrl} onChange={e => setImageUrl(e.target.value)} required className="w-full p-2 bg-gray-50 dark:bg-gray-700 border dark:border-gray-600 rounded-md" placeholder="https://..." />
-                </div>
             </div>
-            <div className="flex justify-end gap-4 mt-6">
-                <button type="button" onClick={onCancel} className="bg-gray-200 dark:bg-gray-600 px-4 py-2 rounded-md font-semibold hover:bg-gray-300 dark:hover:bg-gray-500">Cancelar</button>
-                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-700">Salvar</button>
+            <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-slate-50 dark:border-slate-800">
+                <button type="button" onClick={onCancel} className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-[10px] sm:text-[11px] uppercase tracking-widest text-slate-500 active:bg-slate-100">Cancelar</button>
+                <button type="submit" className="w-full sm:w-auto px-8 py-2.5 bg-blue-900 text-white rounded-xl font-bold text-[10px] sm:text-[11px] uppercase tracking-widest hover:bg-blue-800 shadow-lg active:scale-95">Salvar</button>
             </div>
         </form>
     );
 };
-
 
 export default AdminDashboard;
