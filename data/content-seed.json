@@ -1,0 +1,1431 @@
+{
+  "disciplines": [
+    {
+      "id": 1,
+      "name": "História",
+      "description": "Explore eventos e períodos históricos",
+      "icon": "📚",
+      "color": "#8B5CF6",
+      "order": 1
+    },
+    {
+      "id": 2,
+      "name": "Geografia",
+      "description": "Descubra continentes, países e culturas",
+      "icon": "🌍",
+      "color": "#3B82F6",
+      "order": 2
+    },
+    {
+      "id": 3,
+      "name": "Filosofia",
+      "description": "Questione ideias e conceitos fundamentais",
+      "icon": "🤔",
+      "color": "#EC4899",
+      "order": 3
+    },
+    {
+      "id": 4,
+      "name": "Sociologia",
+      "description": "Entenda sociedades e comportamentos humanos",
+      "icon": "👥",
+      "color": "#F59E0B",
+      "order": 4
+    },
+    {
+      "id": 30001,
+      "name": "Ensino Religioso",
+      "description": "Explore religiões, espiritualidade e ética",
+      "icon": "✝️",
+      "color": "#10B981",
+      "order": 5
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 1,
+      "disciplineId": 1,
+      "title": "Idade Média",
+      "description": "Teste seus conhecimentos sobre a Idade Média europeia",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Em que século a Idade Média começou?",
+          "explanation": "A Idade Média começou no século V com a queda do Império Romano do Ocidente.",
+          "options": [
+            {
+              "text": "Século III",
+              "isCorrect": false
+            },
+            {
+              "text": "Século V",
+              "isCorrect": true
+            },
+            {
+              "text": "Século VII",
+              "isCorrect": false
+            },
+            {
+              "text": "Século X",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual era o sistema político predominante na Idade Média?",
+          "explanation": "O feudalismo era o sistema político e social predominante na Idade Média europeia.",
+          "options": [
+            {
+              "text": "Democracia",
+              "isCorrect": false
+            },
+            {
+              "text": "Feudalismo",
+              "isCorrect": true
+            },
+            {
+              "text": "Monarquia Absoluta",
+              "isCorrect": false
+            },
+            {
+              "text": "República",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Quem era o chefe supremo da Igreja na Idade Média?",
+          "explanation": "O Papa era o chefe supremo da Igreja Católica e tinha grande influência política durante a Idade Média.",
+          "options": [
+            {
+              "text": "O Rei",
+              "isCorrect": false
+            },
+            {
+              "text": "O Papa",
+              "isCorrect": true
+            },
+            {
+              "text": "O Imperador",
+              "isCorrect": false
+            },
+            {
+              "text": "O Senhor Feudal",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual era a principal atividade econômica na Idade Média?",
+          "explanation": "A agricultura era a principal atividade econômica, com a maioria da população vivendo em feudos rurais.",
+          "options": [
+            {
+              "text": "Comércio",
+              "isCorrect": false
+            },
+            {
+              "text": "Agricultura",
+              "isCorrect": true
+            },
+            {
+              "text": "Indústria",
+              "isCorrect": false
+            },
+            {
+              "text": "Mineração",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Em que século a Idade Média terminou?",
+          "explanation": "A Idade Média terminou no século XV com o Renascimento e a Era dos Descobrimentos.",
+          "options": [
+            {
+              "text": "Século XII",
+              "isCorrect": false
+            },
+            {
+              "text": "Século XIV",
+              "isCorrect": false
+            },
+            {
+              "text": "Século XV",
+              "isCorrect": true
+            },
+            {
+              "text": "Século XVII",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "disciplineId": 1,
+      "title": "Revolução Francesa",
+      "description": "Explore os eventos da Revolução Francesa",
+      "difficulty": "hard",
+      "pointsReward": 150,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Qual evento é considerado o estopim da Revolução Francesa?",
+          "explanation": "A tomada da Bastilha, em 14 de julho de 1789, tornou-se o símbolo da ruptura revolucionária.",
+          "options": [
+            {
+              "text": "A Queda da Bastilha",
+              "isCorrect": true
+            },
+            {
+              "text": "A convocação dos Estados Gerais",
+              "isCorrect": false
+            },
+            {
+              "text": "A morte de Luís XVI",
+              "isCorrect": false
+            },
+            {
+              "text": "O Juramento da Péla",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual era o principal lema dos revolucionários franceses?",
+          "explanation": "O lema sintetizava os valores políticos defendidos pelos revolucionários.",
+          "options": [
+            {
+              "text": "Pão, Terra e Liberdade",
+              "isCorrect": false
+            },
+            {
+              "text": "Liberdade, Igualdade e Fraternidade",
+              "isCorrect": true
+            },
+            {
+              "text": "Ordem e Progresso",
+              "isCorrect": false
+            },
+            {
+              "text": "Paz, Amor e Justiça",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Quem foi a figura central durante o Período do Terror?",
+          "explanation": "Robespierre liderou o Comitê de Salvação Pública durante o Terror.",
+          "options": [
+            {
+              "text": "Napoleão Bonaparte",
+              "isCorrect": false
+            },
+            {
+              "text": "Marquês de Lafayette",
+              "isCorrect": false
+            },
+            {
+              "text": "Maximilien Robespierre",
+              "isCorrect": true
+            },
+            {
+              "text": "Georges Danton",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "O que foi o Golpe de 18 de Brumário?",
+          "explanation": "O golpe de 1799 levou Napoleão ao poder e encerrou o ciclo revolucionário.",
+          "options": [
+            {
+              "text": "A ascensão dos Jacobinos",
+              "isCorrect": false
+            },
+            {
+              "text": "A execução do rei Luís XVI",
+              "isCorrect": false
+            },
+            {
+              "text": "O fim da monarquia constitucional",
+              "isCorrect": false
+            },
+            {
+              "text": "A tomada de poder por Napoleão Bonaparte",
+              "isCorrect": true
+            }
+          ]
+        },
+        {
+          "text": "A sociedade francesa pré-revolucionária era dividida em:",
+          "explanation": "Os três Estados organizavam juridicamente a sociedade do Antigo Regime.",
+          "options": [
+            {
+              "text": "Patrícios e Plebeus",
+              "isCorrect": false
+            },
+            {
+              "text": "Senhores e Servos",
+              "isCorrect": false
+            },
+            {
+              "text": "Três Estados: Clero, Nobreza e Povo",
+              "isCorrect": true
+            },
+            {
+              "text": "Burguesia e Proletariado",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "disciplineId": 2,
+      "title": "Continentes e Oceanos",
+      "description": "Identifique continentes e oceanos do mundo",
+      "difficulty": "easy",
+      "pointsReward": 50,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Qual é o maior continente em extensão territorial?",
+          "explanation": "A Ásia é o maior continente em área e população.",
+          "options": [
+            {
+              "text": "África",
+              "isCorrect": false
+            },
+            {
+              "text": "Ásia",
+              "isCorrect": true
+            },
+            {
+              "text": "Europa",
+              "isCorrect": false
+            },
+            {
+              "text": "América",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual oceano banha a costa leste do Brasil?",
+          "explanation": "O Brasil possui extensa costa voltada para o Oceano Atlântico.",
+          "options": [
+            {
+              "text": "Pacífico",
+              "isCorrect": false
+            },
+            {
+              "text": "Índico",
+              "isCorrect": false
+            },
+            {
+              "text": "Atlântico",
+              "isCorrect": true
+            },
+            {
+              "text": "Ártico",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Em qual continente está localizado o deserto do Saara?",
+          "explanation": "O Saara ocupa grande parte do norte da África.",
+          "options": [
+            {
+              "text": "África",
+              "isCorrect": true
+            },
+            {
+              "text": "Ásia",
+              "isCorrect": false
+            },
+            {
+              "text": "Oceania",
+              "isCorrect": false
+            },
+            {
+              "text": "América",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual é o menor continente em área?",
+          "explanation": "A Oceania é o menor continente em extensão territorial.",
+          "options": [
+            {
+              "text": "Europa",
+              "isCorrect": false
+            },
+            {
+              "text": "Oceania",
+              "isCorrect": true
+            },
+            {
+              "text": "Antártida",
+              "isCorrect": false
+            },
+            {
+              "text": "América",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "O Oceano Pacífico está localizado entre:",
+          "explanation": "O Pacífico separa as Américas da Ásia e da Oceania.",
+          "options": [
+            {
+              "text": "África e Europa",
+              "isCorrect": false
+            },
+            {
+              "text": "Américas e Ásia/Oceania",
+              "isCorrect": true
+            },
+            {
+              "text": "Europa e África",
+              "isCorrect": false
+            },
+            {
+              "text": "Ásia e África",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "disciplineId": 2,
+      "title": "Clima e Biomas",
+      "description": "Aprenda sobre diferentes climas e biomas",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Qual fator influencia diretamente a temperatura de um lugar conforme sua posição no planeta?",
+          "explanation": "A latitude altera a incidência dos raios solares e influencia as temperaturas.",
+          "options": [
+            {
+              "text": "Latitude",
+              "isCorrect": true
+            },
+            {
+              "text": "Idioma",
+              "isCorrect": false
+            },
+            {
+              "text": "Urbanização",
+              "isCorrect": false
+            },
+            {
+              "text": "Fuso horário",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual bioma brasileiro é conhecido como a savana brasileira?",
+          "explanation": "O Cerrado tem vegetação adaptada à sazonalidade de chuvas e à seca.",
+          "options": [
+            {
+              "text": "Caatinga",
+              "isCorrect": false
+            },
+            {
+              "text": "Pantanal",
+              "isCorrect": false
+            },
+            {
+              "text": "Cerrado",
+              "isCorrect": true
+            },
+            {
+              "text": "Pampa",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "O clima equatorial é caracterizado por:",
+          "explanation": "A proximidade do Equador favorece calor e elevada umidade durante o ano.",
+          "options": [
+            {
+              "text": "Frio o ano todo",
+              "isCorrect": false
+            },
+            {
+              "text": "Altas temperaturas e muita umidade",
+              "isCorrect": true
+            },
+            {
+              "text": "Invernos rigorosos",
+              "isCorrect": false
+            },
+            {
+              "text": "Chuvas apenas no inverno",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual bioma é típico de áreas muito secas do Nordeste brasileiro?",
+          "explanation": "A Caatinga reúne espécies adaptadas à escassez de água.",
+          "options": [
+            {
+              "text": "Caatinga",
+              "isCorrect": true
+            },
+            {
+              "text": "Mata Atlântica",
+              "isCorrect": false
+            },
+            {
+              "text": "Pampa",
+              "isCorrect": false
+            },
+            {
+              "text": "Amazônia",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "O desmatamento pode provocar:",
+          "explanation": "A retirada da cobertura vegetal desequilibra o solo, a água e os ecossistemas.",
+          "options": [
+            {
+              "text": "Aumento da biodiversidade",
+              "isCorrect": false
+            },
+            {
+              "text": "Erosão do solo e perda de habitats",
+              "isCorrect": true
+            },
+            {
+              "text": "Redução do efeito estufa",
+              "isCorrect": false
+            },
+            {
+              "text": "Formação de novas nascentes",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "disciplineId": 3,
+      "title": "Ética e Moral",
+      "description": "Conceitos fundamentais de ética",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "A ética é geralmente entendida como:",
+          "explanation": "A ética investiga criticamente valores, escolhas e responsabilidades.",
+          "options": [
+            {
+              "text": "Reflexão sobre valores e ações humanas",
+              "isCorrect": true
+            },
+            {
+              "text": "Conjunto de leis naturais",
+              "isCorrect": false
+            },
+            {
+              "text": "Estudo exclusivo da economia",
+              "isCorrect": false
+            },
+            {
+              "text": "Negação da responsabilidade",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Uma ação moral envolve principalmente:",
+          "explanation": "A moral orienta escolhas concretas em contextos sociais.",
+          "options": [
+            {
+              "text": "Apenas resultados financeiros",
+              "isCorrect": false
+            },
+            {
+              "text": "Escolhas e responsabilidade diante de normas e valores",
+              "isCorrect": true
+            },
+            {
+              "text": "Obediência sem reflexão",
+              "isCorrect": false
+            },
+            {
+              "text": "Competição entre indivíduos",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Para Kant, uma ação moral deve ser guiada por:",
+          "explanation": "A ética kantiana destaca o dever e o imperativo categórico.",
+          "options": [
+            {
+              "text": "Interesse pessoal",
+              "isCorrect": false
+            },
+            {
+              "text": "Dever e princípios universalizáveis",
+              "isCorrect": true
+            },
+            {
+              "text": "Medo de punição",
+              "isCorrect": false
+            },
+            {
+              "text": "Busca de fama",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "O respeito à dignidade humana significa:",
+          "explanation": "Dignidade implica reconhecer direitos e valor intrínseco de cada ser humano.",
+          "options": [
+            {
+              "text": "Tratar pessoas como meios",
+              "isCorrect": false
+            },
+            {
+              "text": "Reconhecer o valor de cada pessoa",
+              "isCorrect": true
+            },
+            {
+              "text": "Aceitar toda desigualdade",
+              "isCorrect": false
+            },
+            {
+              "text": "Impedir o diálogo",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "O diálogo ético é importante porque:",
+          "explanation": "O diálogo amplia a reflexão e favorece decisões responsáveis.",
+          "options": [
+            {
+              "text": "Elimina diferenças",
+              "isCorrect": false
+            },
+            {
+              "text": "Permite avaliar argumentos e consequências",
+              "isCorrect": true
+            },
+            {
+              "text": "Substitui todas as leis",
+              "isCorrect": false
+            },
+            {
+              "text": "Evita responsabilidades",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "disciplineId": 3,
+      "title": "Lógica e Argumentação",
+      "description": "Desenvolva habilidades de raciocínio lógico",
+      "difficulty": "hard",
+      "pointsReward": 150,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Um argumento é composto por:",
+          "explanation": "Premissas sustentam uma conclusão dentro de um raciocínio.",
+          "options": [
+            {
+              "text": "Premissas e conclusão",
+              "isCorrect": true
+            },
+            {
+              "text": "Apenas uma opinião",
+              "isCorrect": false
+            },
+            {
+              "text": "Perguntas sem resposta",
+              "isCorrect": false
+            },
+            {
+              "text": "Dados sem relação",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "A falácia ad hominem ocorre quando alguém:",
+          "explanation": "O ad hominem desvia o debate para características do interlocutor.",
+          "options": [
+            {
+              "text": "Ataca a pessoa em vez do argumento",
+              "isCorrect": true
+            },
+            {
+              "text": "Apresenta evidências",
+              "isCorrect": false
+            },
+            {
+              "text": "Define um conceito",
+              "isCorrect": false
+            },
+            {
+              "text": "Compara dados",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Uma conclusão válida deve:",
+          "explanation": "A validade depende da relação lógica entre premissas e conclusão.",
+          "options": [
+            {
+              "text": "Decorrer das premissas",
+              "isCorrect": true
+            },
+            {
+              "text": "Contradizer todas as premissas",
+              "isCorrect": false
+            },
+            {
+              "text": "Ser sempre popular",
+              "isCorrect": false
+            },
+            {
+              "text": "Depender de autoridade",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Raciocínio dedutivo parte:",
+          "explanation": "Na dedução, uma regra geral é aplicada a um caso.",
+          "options": [
+            {
+              "text": "Do geral para um caso particular",
+              "isCorrect": true
+            },
+            {
+              "text": "Do particular para uma hipótese geral",
+              "isCorrect": false
+            },
+            {
+              "text": "De emoções para decisões",
+              "isCorrect": false
+            },
+            {
+              "text": "De imagens para sons",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Verificar a fonte de uma informação ajuda a:",
+          "explanation": "A fonte é um dos elementos para avaliar confiabilidade e contexto.",
+          "options": [
+            {
+              "text": "Evitar todo pensamento crítico",
+              "isCorrect": false
+            },
+            {
+              "text": "Avaliar a confiabilidade do argumento",
+              "isCorrect": true
+            },
+            {
+              "text": "Garantir que a informação seja falsa",
+              "isCorrect": false
+            },
+            {
+              "text": "Substituir evidências por opinião",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "disciplineId": 4,
+      "title": "Estrutura Social",
+      "description": "Entenda como as sociedades se organizam",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Estrutura social refere-se:",
+          "explanation": "Instituições, posições e normas compõem estruturas sociais.",
+          "options": [
+            {
+              "text": "À organização relativamente estável das relações sociais",
+              "isCorrect": true
+            },
+            {
+              "text": "A um prédio público",
+              "isCorrect": false
+            },
+            {
+              "text": "A um fenômeno apenas biológico",
+              "isCorrect": false
+            },
+            {
+              "text": "À ausência de regras",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "A socialização é o processo pelo qual aprendemos:",
+          "explanation": "A socialização ocorre em família, escola, grupos e meios de comunicação.",
+          "options": [
+            {
+              "text": "Normas, valores e práticas da sociedade",
+              "isCorrect": true
+            },
+            {
+              "text": "Somente conteúdos escolares",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas profissões",
+              "isCorrect": false
+            },
+            {
+              "text": "Somente regras esportivas",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Uma instituição social pode ser:",
+          "explanation": "Instituições organizam necessidades e relações coletivas.",
+          "options": [
+            {
+              "text": "Família, escola ou Estado",
+              "isCorrect": true
+            },
+            {
+              "text": "Somente uma empresa",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas uma praça",
+              "isCorrect": false
+            },
+            {
+              "text": "Qualquer objeto",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Desigualdade social envolve diferenças de acesso a:",
+          "explanation": "Desigualdades podem ser econômicas, políticas, culturais e territoriais.",
+          "options": [
+            {
+              "text": "Renda, direitos e oportunidades",
+              "isCorrect": true
+            },
+            {
+              "text": "Apenas preferências pessoais",
+              "isCorrect": false
+            },
+            {
+              "text": "Somente lazer",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas clima",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Mobilidade social é:",
+          "explanation": "A mobilidade pode ocorrer entre gerações ou ao longo da vida.",
+          "options": [
+            {
+              "text": "Mudança de posição social",
+              "isCorrect": true
+            },
+            {
+              "text": "Mudança de cidade apenas",
+              "isCorrect": false
+            },
+            {
+              "text": "Variação do clima",
+              "isCorrect": false
+            },
+            {
+              "text": "Troca de idioma",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "disciplineId": 4,
+      "title": "Cultura e Identidade",
+      "description": "Explore conceitos de cultura e identidade",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Cultura pode ser entendida como:",
+          "explanation": "Cultura inclui linguagem, costumes, conhecimentos e formas de interpretar o mundo.",
+          "options": [
+            {
+              "text": "Conjunto de práticas, valores e significados compartilhados",
+              "isCorrect": true
+            },
+            {
+              "text": "Algo determinado geneticamente",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas produção artística",
+              "isCorrect": false
+            },
+            {
+              "text": "Um fenômeno individual isolado",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Identidade é construída:",
+          "explanation": "Identidades são múltiplas e se transformam nas interações.",
+          "options": [
+            {
+              "text": "Nas relações sociais e experiências históricas",
+              "isCorrect": true
+            },
+            {
+              "text": "Somente pelo nascimento",
+              "isCorrect": false
+            },
+            {
+              "text": "Sem influência cultural",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas pela aparência",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Etnocentrismo consiste em:",
+          "explanation": "O etnocentrismo pode produzir preconceitos e hierarquizações culturais.",
+          "options": [
+            {
+              "text": "Julgar outras culturas pelos padrões da própria",
+              "isCorrect": true
+            },
+            {
+              "text": "Valorizar a diversidade",
+              "isCorrect": false
+            },
+            {
+              "text": "Conhecer outra língua",
+              "isCorrect": false
+            },
+            {
+              "text": "Comparar fontes históricas",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Patrimônio cultural pode ser:",
+          "explanation": "Festas, saberes, monumentos e objetos podem formar patrimônio.",
+          "options": [
+            {
+              "text": "Material e imaterial",
+              "isCorrect": true
+            },
+            {
+              "text": "Apenas um prédio antigo",
+              "isCorrect": false
+            },
+            {
+              "text": "Somente um documento",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas uma festa particular",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Diversidade cultural significa:",
+          "explanation": "A diversidade reconhece pluralidade de identidades e práticas.",
+          "options": [
+            {
+              "text": "Existência de diferentes modos de vida e expressão",
+              "isCorrect": true
+            },
+            {
+              "text": "Ausência de relações",
+              "isCorrect": false
+            },
+            {
+              "text": "Uma única tradição",
+              "isCorrect": false
+            },
+            {
+              "text": "Desigualdade obrigatória",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30001,
+      "disciplineId": 30001,
+      "title": "Religiões do Mundo",
+      "description": "Conheça as principais religiões mundiais e suas características",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Qual é a religião mais praticada no mundo?",
+          "explanation": "O Cristianismo é a religião mais praticada, com aproximadamente 2,4 bilhões de seguidores.",
+          "options": [
+            {
+              "text": "Cristianismo",
+              "isCorrect": true
+            },
+            {
+              "text": "Islamismo",
+              "isCorrect": false
+            },
+            {
+              "text": "Hinduísmo",
+              "isCorrect": false
+            },
+            {
+              "text": "Budismo",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual é o livro sagrado do Islamismo?",
+          "explanation": "O Alcorão é o livro sagrado do Islamismo, considerado a palavra de Deus revelada ao profeta Maomé.",
+          "options": [
+            {
+              "text": "Torá",
+              "isCorrect": false
+            },
+            {
+              "text": "Alcorão",
+              "isCorrect": true
+            },
+            {
+              "text": "Vedas",
+              "isCorrect": false
+            },
+            {
+              "text": "Tripitaka",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Quantos pilares do Islamismo existem?",
+          "explanation": "Os Cinco Pilares do Islamismo são os fundamentos da fé islâmica que todo muçulmano deve seguir.",
+          "options": [
+            {
+              "text": "Três",
+              "isCorrect": false
+            },
+            {
+              "text": "Cinco",
+              "isCorrect": true
+            },
+            {
+              "text": "Sete",
+              "isCorrect": false
+            },
+            {
+              "text": "Dez",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual é o conceito central do Budismo?",
+          "explanation": "O conceito central do Budismo é o Nirvana, um estado de paz e libertação do sofrimento.",
+          "options": [
+            {
+              "text": "Karma",
+              "isCorrect": false
+            },
+            {
+              "text": "Nirvana",
+              "isCorrect": true
+            },
+            {
+              "text": "Dharma",
+              "isCorrect": false
+            },
+            {
+              "text": "Samsara",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Qual é a principal festa do Judaísmo?",
+          "explanation": "A Páscoa Judaica (Pessach) é a principal festa, celebrando a libertação do Egito.",
+          "options": [
+            {
+              "text": "Hanuká",
+              "isCorrect": false
+            },
+            {
+              "text": "Páscoa Judaica",
+              "isCorrect": true
+            },
+            {
+              "text": "Yom Kippur",
+              "isCorrect": false
+            },
+            {
+              "text": "Rosh Hashaná",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30002,
+      "disciplineId": 1,
+      "title": "Brasil Colônia",
+      "description": "Explore a formação histórica do Brasil colonial",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Qual atividade econômica marcou inicialmente a colonização portuguesa no litoral brasileiro?",
+          "explanation": "A extração do pau-brasil foi uma das primeiras atividades exploratórias.",
+          "options": [
+            {
+              "text": "Extração do pau-brasil",
+              "isCorrect": true
+            },
+            {
+              "text": "Industrialização",
+              "isCorrect": false
+            },
+            {
+              "text": "Produção de café",
+              "isCorrect": false
+            },
+            {
+              "text": "Mineração de ouro",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "As capitanias hereditárias foram criadas para:",
+          "explanation": "Portugal delegou a particulares parte da administração territorial.",
+          "options": [
+            {
+              "text": "Organizar a ocupação e administração colonial",
+              "isCorrect": true
+            },
+            {
+              "text": "Declarar a independência",
+              "isCorrect": false
+            },
+            {
+              "text": "Criar universidades",
+              "isCorrect": false
+            },
+            {
+              "text": "Proibir o comércio",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "A economia açucareira colonial utilizava principalmente:",
+          "explanation": "O sistema de plantation articulava esses elementos para exportação.",
+          "options": [
+            {
+              "text": "Latifúndio, monocultura e trabalho escravizado",
+              "isCorrect": true
+            },
+            {
+              "text": "Pequenas propriedades assalariadas",
+              "isCorrect": false
+            },
+            {
+              "text": "Indústria pesada",
+              "isCorrect": false
+            },
+            {
+              "text": "Cooperativas urbanas",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "A mineração no século XVIII concentrou-se principalmente:",
+          "explanation": "A descoberta de ouro deslocou o centro econômico para o interior.",
+          "options": [
+            {
+              "text": "Na região de Minas Gerais",
+              "isCorrect": true
+            },
+            {
+              "text": "No litoral amazônico",
+              "isCorrect": false
+            },
+            {
+              "text": "No extremo sul",
+              "isCorrect": false
+            },
+            {
+              "text": "No sertão nordestino",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "A resistência à escravidão ocorreu, entre outras formas, por meio de:",
+          "explanation": "Quilombos foram espaços de resistência e organização de pessoas escravizadas.",
+          "options": [
+            {
+              "text": "Quilombos e revoltas",
+              "isCorrect": true
+            },
+            {
+              "text": "Apoio obrigatório ao sistema",
+              "isCorrect": false
+            },
+            {
+              "text": "Proibição de fugas apenas",
+              "isCorrect": false
+            },
+            {
+              "text": "Abandono das comunidades",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30003,
+      "disciplineId": 2,
+      "title": "Globalização e Território",
+      "description": "Compreenda redes, fluxos e transformações territoriais",
+      "difficulty": "medium",
+      "pointsReward": 100,
+      "timeLimit": null,
+      "questions": [
+        {
+          "text": "Globalização caracteriza-se pela intensificação de:",
+          "explanation": "Redes técnicas e econômicas conectam diferentes territórios.",
+          "options": [
+            {
+              "text": "Fluxos de pessoas, capitais, informações e mercadorias",
+              "isCorrect": true
+            },
+            {
+              "text": "Isolamento entre países",
+              "isCorrect": false
+            },
+            {
+              "text": "Fim das tecnologias",
+              "isCorrect": false
+            },
+            {
+              "text": "Redução das trocas",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Território envolve:",
+          "explanation": "Territórios são produzidos por relações de poder e apropriação.",
+          "options": [
+            {
+              "text": "Poder, controle e relações sociais no espaço",
+              "isCorrect": true
+            },
+            {
+              "text": "Somente relevo",
+              "isCorrect": false
+            },
+            {
+              "text": "Apenas clima",
+              "isCorrect": false
+            },
+            {
+              "text": "Somente fronteiras naturais",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Uma consequência possível da globalização é:",
+          "explanation": "A interdependência aumenta, mas não elimina desigualdades e conflitos.",
+          "options": [
+            {
+              "text": "Maior interdependência entre economias",
+              "isCorrect": true
+            },
+            {
+              "text": "Fim das desigualdades",
+              "isCorrect": false
+            },
+            {
+              "text": "Desaparecimento das culturas locais",
+              "isCorrect": false
+            },
+            {
+              "text": "Fim dos conflitos",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "As redes digitais influenciam o território porque:",
+          "explanation": "Redes digitais reconfiguram relações entre lugares e escalas.",
+          "options": [
+            {
+              "text": "Aceleram comunicação e circulação de informações",
+              "isCorrect": true
+            },
+            {
+              "text": "Eliminam todos os lugares",
+              "isCorrect": false
+            },
+            {
+              "text": "Impedem conexões",
+              "isCorrect": false
+            },
+            {
+              "text": "Substituem a população",
+              "isCorrect": false
+            }
+          ]
+        },
+        {
+          "text": "Desenvolvimento sustentável busca conciliar:",
+          "explanation": "A sustentabilidade integra dimensões ambientais, sociais e econômicas.",
+          "options": [
+            {
+              "text": "Economia, justiça social e preservação ambiental",
+              "isCorrect": true
+            },
+            {
+              "text": "Consumo ilimitado e poluição",
+              "isCorrect": false
+            },
+            {
+              "text": "Crescimento sem planejamento",
+              "isCorrect": false
+            },
+            {
+              "text": "Exploração sem limites",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "name": "Primeiro Passo",
+      "description": "Complete seu primeiro quiz",
+      "icon": "🎯",
+      "requirement": "quizzes_1"
+    },
+    {
+      "name": "Aprendiz",
+      "description": "Complete 5 quizzes",
+      "icon": "📖",
+      "requirement": "quizzes_5"
+    },
+    {
+      "name": "Estudioso",
+      "description": "Complete 10 quizzes",
+      "icon": "🎓",
+      "requirement": "quizzes_10"
+    },
+    {
+      "name": "Mestre",
+      "description": "Atinja o nível 5",
+      "icon": "👑",
+      "requirement": "level_5"
+    },
+    {
+      "name": "Gênio",
+      "description": "Ganhe 1000 pontos",
+      "icon": "🧠",
+      "requirement": "points_1000"
+    },
+    {
+      "name": "Perfeição",
+      "description": "Acerte 50 respostas",
+      "icon": "⭐",
+      "requirement": "correct_answers_50"
+    },
+    {
+      "name": "Campeão",
+      "description": "Acerte 100 respostas",
+      "icon": "🏆",
+      "requirement": "correct_answers_100"
+    }
+  ],
+  "dailyChallenges": [
+    {
+      "id": 1,
+      "date": "2025-12-20T05:36:50.000Z",
+      "title": "Primeiro Quiz do Dia",
+      "description": "Complete um quiz para manter sua sequência",
+      "reward": 50,
+      "requirement": "complete_quiz"
+    }
+  ]
+}

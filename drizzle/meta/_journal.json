@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1765930958056,
+      "tag": "0000_loud_slayback",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1765932482262,
+      "tag": "0001_ambitious_madame_hydra",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1766168990039,
+      "tag": "0002_aspiring_black_crow",
+      "breakpoints": true
+    }
+  ]
+}
