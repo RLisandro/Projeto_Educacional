@@ -12,7 +12,8 @@ import SummaryToolModal from './components/SummaryToolModal';
 import TranslationModal from './components/TranslationModal';
 import Quiz from './components/Quiz';
 import AuthPage from './components/AuthPage';
-import AdminDashboard from './components/AdminDashboard';
+import TeacherPanel from './components/TeacherPanel';
+import TextCorrectorModal from './components/TextCorrectorModal';
 import Pagination from './components/Pagination';
 import SubjectExplainer from './components/SubjectExplainer';
 import AIToolsCard from './components/AIToolsCard';
@@ -46,15 +47,19 @@ const App: React.FC = () => {
     const [isSummaryModalOpen, setIsSummaryModalOpen] = useState(false);
     const [isSummaryToolModalOpen, setIsSummaryToolModalOpen] = useState(false);
     const [isTranslationModalOpen, setIsTranslationModalOpen] = useState(false);
+    const [isCorrectorModalOpen, setIsCorrectorModalOpen] = useState(false);
     const [articleToSummarize, setArticleToSummarize] = useState<Article | null>(null);
     const [isContentModalOpen, setIsContentModalOpen] = useState(false);
+    const [isTeacherPanelOpen, setIsTeacherPanelOpen] = useState(false);
+    const [teacherPanelTab, setTeacherPanelTab] = useState<'lesson-plan' | 'articles' | 'quizzes' | 'content' | 'settings'>('lesson-plan');
+    const [authInitialRole, setAuthInitialRole] = useState<'professor' | 'aluno'>('aluno');
     const [selectedContentCategory, setSelectedContentCategory] = useState<ContentCategory | null>(null);
     
     // Estados de dados e preferências
     const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
     const [searchQuery, setSearchQuery] = useState('');
-    const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem('isAdmin') === 'true');
-    const [currentUser, setCurrentUser] = useState<{name: string, email: string} | null>(() => loadState('currentUser', null));
+    const [isProfessor, setIsProfessor] = useState(() => localStorage.getItem('userRole') === 'professor');
+    const [currentUser, setCurrentUser] = useState<{name: string, email: string, role?: 'professor' | 'aluno', avatar?: string} | null>(() => loadState('currentUser', null));
     const [isMaintenanceMode, setIsMaintenanceMode] = useState(() => localStorage.getItem('maintenanceMode') === 'true');
     const [showWelcomeToast, setShowWelcomeToast] = useState(false);
     
@@ -83,14 +88,15 @@ const App: React.FC = () => {
         localStorage.setItem('maintenanceMode', String(isMaintenanceMode));
     }, [isMaintenanceMode]);
 
-    const handleLoginSuccess = (role: 'admin' | 'user', userData?: { name: string; email: string }) => {
-        const user = userData || { name: role === 'admin' ? 'Administrador' : 'Estudante', email: '' };
-        if (role === 'admin') {
-            setIsAdmin(true);
-            localStorage.setItem('isAdmin', 'true');
+    const handleLoginSuccess = (role: 'professor' | 'aluno', userData?: { name: string; email: string; avatar?: string }) => {
+        const baseUser = userData || { name: role === 'professor' ? 'Docente' : 'Estudante', email: '' };
+        const user = { ...baseUser, role };
+        if (role === 'professor') {
+            setIsProfessor(true);
+            localStorage.setItem('userRole', 'professor');
         } else {
-            setIsAdmin(false);
-            localStorage.setItem('isAdmin', 'false');
+            setIsProfessor(false);
+            localStorage.setItem('userRole', 'aluno');
         }
         setCurrentUser(user);
         localStorage.setItem('currentUser', JSON.stringify(user));
@@ -99,49 +105,38 @@ const App: React.FC = () => {
     };
 
     const handleLogout = () => {
-        setIsAdmin(false);
+        setIsProfessor(false);
+        setIsTeacherPanelOpen(false);
         setCurrentUser(null);
         localStorage.removeItem('currentUser');
-        localStorage.removeItem('isAdmin');
+        localStorage.removeItem('userRole');
         window.location.reload();
     };
 
     const filteredArticles = useMemo(() => {
-        const query = searchQuery.toLowerCase().trim();
+        const normalizeText = (text: string) =>
+            text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        const query = normalizeText(searchQuery);
         if (query) {
-            return articles.filter(a => a.title.toLowerCase().includes(query) || a.summary.toLowerCase().includes(query));
+            return articles.filter(a =>
+                normalizeText(a.title).includes(query) ||
+                normalizeText(a.summary).includes(query) ||
+                normalizeText(a.category).includes(query)
+            );
         }
         return articles.filter(a => a.category === selectedSubject);
     }, [articles, searchQuery, selectedSubject]);
 
     // ORDEM DE RENDERIZAÇÃO (Para evitar telas brancas)
     
-    // 1. Se estiver fazendo login, mostra a tela Senac
+    // 1. Se estiver fazendo login, mostra a tela de autenticação
     if (isAuthOpen) {
-        return <AuthPage onLoginSuccess={handleLoginSuccess} onCancel={() => setIsAuthOpen(false)} />;
+        return <AuthPage onLoginSuccess={handleLoginSuccess} onCancel={() => setIsAuthOpen(false)} initialRole={authInitialRole} />;
     }
 
-    // 2. Se for admin logado, mostra o Painel de Controle
-    if (isAdmin) {
-        return (
-            <AdminDashboard 
-                isAdmin={isAdmin} 
-                isMaintenanceMode={isMaintenanceMode} 
-                setMaintenanceMode={setIsMaintenanceMode} 
-                quizzes={appQuizzes} 
-                setQuizzes={setAppQuizzes} 
-                content={appContent} 
-                setContent={setAppContent} 
-                articles={articles} 
-                setArticles={setArticles} 
-                onLogout={handleLogout} 
-            />
-        );
-    }
-
-    // 3. Se estiver em manutenção (e não for admin), mostra aviso
-    if (isMaintenanceMode) {
-        return <MaintenancePage onAdminLoginClick={() => setIsAuthOpen(true)} />;
+    // 2. Se estiver em manutenção (e não for professor), mostra aviso
+    if (isMaintenanceMode && !isProfessor) {
+        return <MaintenancePage onTeacherLoginClick={() => { setAuthInitialRole('professor'); setIsAuthOpen(true); }} />;
     }
 
     // 4. Portal Público Normal
@@ -161,12 +156,55 @@ const App: React.FC = () => {
             
             <Navbar subjects={subjects} selectedSubject={selectedSubject} onSubjectSelect={setSelectedSubject} onNavLinkClick={(c) => { setSelectedContentCategory(c); setIsContentModalOpen(true); }} />
 
+            {isProfessor && (
+                <div className="bg-gradient-to-r from-stone-600 to-stone-700 text-white shadow-md">
+                    <div className="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 text-sm font-bold">
+                            <span className="px-2 py-0.5 bg-white/20 rounded text-xs uppercase tracking-wider">Exclusivo Professor</span>
+                            <span>Você tem acesso completo à Área do Aluno + ferramentas docentes.</span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                onClick={() => { setTeacherPanelTab('lesson-plan'); setIsTeacherPanelOpen(true); }}
+                                className="px-3 py-1.5 bg-white text-orange-700 hover:bg-orange-50 font-bold text-xs rounded-lg shadow-sm transition-colors"
+                            >
+                                Plano de Aula
+                            </button>
+                            <button
+                                onClick={() => { setTeacherPanelTab('articles'); setIsTeacherPanelOpen(true); }}
+                                className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-lg transition-colors"
+                            >
+                                Gerenciar Artigos
+                            </button>
+                            <button
+                                onClick={() => { setTeacherPanelTab('quizzes'); setIsTeacherPanelOpen(true); }}
+                                className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-lg transition-colors"
+                            >
+                                Gerenciar Quizzes
+                            </button>
+                            <button
+                                onClick={() => { setTeacherPanelTab('content'); setIsTeacherPanelOpen(true); }}
+                                className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-lg transition-colors"
+                            >
+                                Materiais
+                            </button>
+                            <button
+                                onClick={() => { setTeacherPanelTab('settings'); setIsTeacherPanelOpen(true); }}
+                                className="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-lg transition-colors"
+                            >
+                                Configurações
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <main className="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 flex-grow">
                 <div className="lg:col-span-2 space-y-8">
                     {!searchQuery && (
                         <>
                             <SubjectExplainer selectedSubject={selectedSubject} subjects={subjects} onSubjectSelect={setSelectedSubject} />
-                            <AIToolsCard onChatbotClick={() => setIsModalOpen(true)} onSummaryClick={() => setIsSummaryToolModalOpen(true)} onTranslateClick={() => setIsTranslationModalOpen(true)} />
+                            <AIToolsCard onChatbotClick={() => setIsModalOpen(true)} onSummaryClick={() => setIsSummaryToolModalOpen(true)} onTranslateClick={() => setIsTranslationModalOpen(true)} onCorrectorClick={() => setIsCorrectorModalOpen(true)} />
                             <FeaturedArticle article={articles[0]} onRequestSummary={(a) => { setArticleToSummarize(a); setIsSummaryModalOpen(true); }} />
                         </>
                     )}
@@ -185,11 +223,27 @@ const App: React.FC = () => {
                 <Sidebar mostRead={[]} selectedSubject={selectedSubject} subjects={subjects} onSubjectSelect={setSelectedSubject} />
             </main>
 
-            <Footer onAdminClick={() => setIsAuthOpen(true)} />
+            <Footer onTeacherClick={() => { setAuthInitialRole('professor'); setIsAuthOpen(true); }} />
+            {isProfessor && (
+                <TeacherPanel
+                    isOpen={isTeacherPanelOpen}
+                    onClose={() => setIsTeacherPanelOpen(false)}
+                    initialTab={teacherPanelTab}
+                    isMaintenanceMode={isMaintenanceMode}
+                    setMaintenanceMode={setIsMaintenanceMode}
+                    quizzes={appQuizzes}
+                    setQuizzes={setAppQuizzes}
+                    content={appContent}
+                    setContent={setAppContent}
+                    articles={articles}
+                    setArticles={setArticles}
+                />
+            )}
             <ChatbotModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} subjects={subjects} />
             <SummaryModal isOpen={isSummaryModalOpen} onClose={() => setIsSummaryModalOpen(false)} article={articleToSummarize} />
             <SummaryToolModal isOpen={isSummaryToolModalOpen} onClose={() => setIsSummaryToolModalOpen(false)} />
             <TranslationModal isOpen={isTranslationModalOpen} onClose={() => setIsTranslationModalOpen(false)} />
+            <TextCorrectorModal isOpen={isCorrectorModalOpen} onClose={() => setIsCorrectorModalOpen(false)} />
             <ContentModal isOpen={isContentModalOpen} onClose={() => setIsContentModalOpen(false)} category={selectedContentCategory} items={selectedContentCategory ? appContent[selectedContentCategory] : []} />
             <ScrollToTopButton />
         </div>

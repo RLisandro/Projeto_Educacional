@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useRef, useState } from 'react';
 import { XIcon } from './icons/XIcon';
 import { LoaderIcon } from './icons/LoaderIcon';
@@ -102,7 +102,7 @@ const ContactModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
             >
                 <header className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50">
                     <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                        <i className="fa-solid fa-envelope-open-text text-blue-600 dark:text-blue-400"></i>
+                        <i className="fa-solid fa-envelope-open-text text-petroleo-600 dark:text-petroleo-400"></i>
                         Fale Conosco
                     </h2>
                     <button onClick={onClose} className="text-gray-400 hover:text-red-500 transition-colors p-1" aria-label="Fechar modal">
@@ -149,7 +149,7 @@ const ContactModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     disabled={isLoading}
-                                    className={`w-full p-2.5 border ${errors.name ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-blue-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 outline-none transition-all disabled:opacity-50`}
+                                    className={`w-full p-2.5 border ${errors.name ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-petroleo-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 outline-none transition-all disabled:opacity-50`}
                                     placeholder="Ex: Maria Silva"
                                 />
                                 {errors.name && <p className="text-rose-500 text-[10px] mt-1 font-semibold">{errors.name}</p>}
@@ -162,7 +162,7 @@ const ContactModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     disabled={isLoading}
-                                    className={`w-full p-2.5 border ${errors.email ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-blue-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 outline-none transition-all disabled:opacity-50`}
+                                    className={`w-full p-2.5 border ${errors.email ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-petroleo-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 outline-none transition-all disabled:opacity-50`}
                                     placeholder="maria@exemplo.com"
                                 />
                                 {errors.email && <p className="text-rose-500 text-[10px] mt-1 font-semibold">{errors.email}</p>}
@@ -177,7 +177,7 @@ const ContactModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                 value={subject}
                                 onChange={(e) => setSubject(e.target.value)}
                                 disabled={isLoading}
-                                className={`w-full p-2.5 border ${errors.subject ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-blue-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 outline-none transition-all disabled:opacity-50`}
+                                className={`w-full p-2.5 border ${errors.subject ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-petroleo-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 outline-none transition-all disabled:opacity-50`}
                                 placeholder="Sobre o que você quer falar?"
                             />
                             {errors.subject && <p className="text-rose-500 text-[10px] mt-1 font-semibold">{errors.subject}</p>}
@@ -224,7 +224,7 @@ const ContactModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                                 onChange={(e) => setMessage(e.target.value)}
                                 disabled={isLoading}
                                 rows={4}
-                                className={`w-full p-2.5 border ${errors.message ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-blue-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg resize-none focus:ring-2 outline-none transition-all disabled:opacity-50`}
+                                className={`w-full p-2.5 border ${errors.message ? 'border-rose-500 focus:ring-rose-500' : 'border-gray-200 dark:border-gray-600 focus:ring-petroleo-500'} bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg resize-none focus:ring-2 outline-none transition-all disabled:opacity-50`}
                                 placeholder="Escreva aqui sua sugestão ou dúvida..."
                             />
                             {errors.message && <p className="text-rose-500 text-[10px] mt-1 font-semibold">{errors.message}</p>}
@@ -233,7 +233,7 @@ const ContactModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
                         <button 
                             type="submit"
                             disabled={isLoading}
-                            className="w-full bg-blue-900 dark:bg-blue-600 text-white py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-blue-800 dark:hover:bg-blue-700 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20"
+                            className="w-full bg-terracota-700 dark:bg-terracota-600 text-white py-3 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-terracota-800 dark:hover:bg-terracota-700 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-terracota-900/20"
                         >
                             {isLoading ? (
                                 <>

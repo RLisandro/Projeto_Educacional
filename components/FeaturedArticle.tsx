@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState } from 'react';
 import type { Article } from '../types';
 import { SparklesIcon } from './icons/SparklesIcon';
@@ -27,7 +27,7 @@ const FeaturedArticle: React.FC<FeaturedArticleProps> = ({ article, onRequestSum
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
             <div 
-                className={`absolute bottom-0 p-4 sm:p-6 w-full text-white transition-all duration-700 ease-in-out ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                className={`absolute bottom-0 p-4 sm:p-6 w-full text-white transition-all duration-700 ease-in-out ${isLoaded ? 'opacity-100 tranneutral-y-0' : 'opacity-0 tranneutral-y-4'}`}
             >
                 {article.category && (
                     <span className="bg-red-600 px-2 py-1 text-xs font-bold rounded shadow-md">{article.category}</span>
@@ -36,7 +36,7 @@ const FeaturedArticle: React.FC<FeaturedArticleProps> = ({ article, onRequestSum
                 <p className="mt-2 text-gray-200 hidden sm:block [text-shadow:_0_1px_3px_rgb(0_0_0_/_50%)]">{article.summary}</p>
                 <button
                     onClick={handleSummarizeClick}
-                    className="mt-4 flex items-center gap-2 bg-blue-600/80 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-blue-500 transition-all duration-300"
+                    className="mt-4 flex items-center gap-2 bg-terracota-600/80 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-terracota-500 transition-all duration-300"
                     aria-label={`Resumir com IA: ${article.title}`}
                 >
                     <SparklesIcon className="h-5 w-5" />

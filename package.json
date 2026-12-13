@@ -1,5 +1,5 @@
 {
-  "name": "educacao-e-mais",
+  "name": "educacao-e-o-futuro",
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,10 @@
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run",
-    "db:init": "tsx -e \"import('./server/db.ts').then(m => m.getDb())\""
+    "db:init": "tsx -e \"import('./server/db.ts').then(m => m.getDb())\"",
+    "futuro:dev": "vite --config vite.educamais.config.ts",
+    "futuro:build": "vite build --config vite.educamais.config.ts",
+    "futuro:preview": "vite preview --config vite.educamais.config.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",

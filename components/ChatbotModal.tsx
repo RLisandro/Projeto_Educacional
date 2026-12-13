@@ -1,6 +1,6 @@
-
+﻿
 import React, { useState, useEffect, useRef } from 'react';
-import { askAI } from '../services/geminiService';
+import { askAI } from '../services/aiService';
 import type { Subject } from '../types';
 import { XIcon } from './icons/XIcon';
 import { LoaderIcon } from './icons/LoaderIcon';
@@ -97,7 +97,7 @@ const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }
             >
                 <header className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-t-lg transition-colors duration-300">
                     <div className="flex items-center gap-3">
-                        <BrainCircuitIcon className="h-8 w-8 text-blue-700 dark:text-blue-400" />
+                        <BrainCircuitIcon className="h-8 w-8 text-petroleo-700 dark:text-petroleo-400" />
                         <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Tire suas Dúvidas com a IA</h2>
                     </div>
                     <button onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
@@ -113,7 +113,7 @@ const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }
                                 id="subject"
                                 value={selectedSubject}
                                 onChange={(e) => setSelectedSubject(e.target.value)}
-                                className="w-full p-2 border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50 text-gray-800 dark:text-gray-200 rounded-md focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-blue-500 focus:outline-none transition-colors duration-200"
+                                className="w-full p-2 border border-gray-200 dark:border-neutral-600 bg-gray-50 dark:bg-neutral-700/50 text-gray-800 dark:text-gray-200 rounded-md focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-petroleo-500 focus:outline-none transition-colors duration-200"
                             >
                                 {subjects.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}
                             </select>
@@ -124,7 +124,7 @@ const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }
                                 id="skill"
                                 value={selectedSkill}
                                 onChange={(e) => setSelectedSkill(e.target.value)}
-                                className="w-full p-2 border border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50 text-gray-800 dark:text-gray-200 rounded-md focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-blue-500 focus:outline-none transition-colors duration-200"
+                                className="w-full p-2 border border-gray-300 dark:border-neutral-600 bg-gray-50 dark:bg-neutral-700/50 text-gray-800 dark:text-gray-200 rounded-md focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-petroleo-500 focus:outline-none transition-colors duration-200"
                                 disabled={availableSkills.length === 0}
                             >
                                 {availableSkills.map(skill => <option key={skill} value={skill}>{skill}</option>)}
@@ -137,14 +137,14 @@ const ChatbotModal: React.FC<ChatbotModalProps> = ({ isOpen, onClose, subjects }
                                 value={question}
                                 onChange={(e) => setQuestion(e.target.value)}
                                 placeholder="Ex: O que é sincretismo religioso?"
-                                className="w-full p-2 border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/50 text-gray-800 dark:text-gray-200 rounded-md h-24 resize-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-blue-500 focus:outline-none transition-colors duration-200"
+                                className="w-full p-2 border border-gray-200 dark:border-neutral-600 bg-gray-50 dark:bg-neutral-700/50 text-gray-800 dark:text-gray-200 rounded-md h-24 resize-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 focus:ring-petroleo-500 focus:outline-none transition-colors duration-200"
                             />
                         </div>
                     </div>
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full mt-4 bg-blue-700 text-white py-2 px-4 rounded-md font-semibold hover:bg-blue-800 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                        className="w-full mt-4 bg-terracota-700 text-white py-2 px-4 rounded-md font-semibold hover:bg-terracota-800 transition-colors disabled:bg-terracota-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                         {isLoading ? <><LoaderIcon /> Gerando Resposta...</> : 'Perguntar'}
                     </button>

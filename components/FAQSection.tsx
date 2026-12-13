@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState } from 'react';
 
 interface FAQItem {
@@ -41,30 +41,30 @@ const FAQSection: React.FC = () => {
     };
 
     return (
-        <section className="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 shadow-sm transition-colors duration-300">
+        <section className="bg-white dark:bg-neutral-800 rounded-lg border border-gray-200 dark:border-neutral-700 p-6 shadow-sm transition-colors duration-300">
             <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
-                <i className="fa-solid fa-circle-question text-blue-600 dark:text-blue-400"></i>
+                <i className="fa-solid fa-circle-question text-petroleo-600 dark:text-petroleo-400"></i>
                 Perguntas Frequentes
             </h2>
             <div className="space-y-3">
                 {faqs.map((faq, index) => (
-                    <div key={index} className="border border-gray-200 dark:border-slate-700 rounded-lg overflow-hidden transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-700">
+                    <div key={index} className="border border-gray-200 dark:border-neutral-700 rounded-lg overflow-hidden transition-all duration-200 hover:border-petroleo-300 dark:hover:border-petroleo-700">
                         <button
-                            className={`w-full text-left flex justify-between items-center p-4 focus:outline-none transition-colors duration-200 ${openIndex === index ? 'bg-blue-50 dark:bg-slate-700/50' : 'bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700/30'}`}
+                            className={`w-full text-left flex justify-between items-center p-4 focus:outline-none transition-colors duration-200 ${openIndex === index ? 'bg-petroleo-50 dark:bg-neutral-700/50' : 'bg-white dark:bg-neutral-800 hover:bg-gray-50 dark:hover:bg-neutral-700/30'}`}
                             onClick={() => toggleFAQ(index)}
                             aria-expanded={openIndex === index}
                         >
                             <span className="font-semibold text-gray-800 dark:text-gray-200 pr-4">
                                 {faq.question}
                             </span>
-                            <span className={`transform transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180 text-blue-600 dark:text-blue-400' : 'text-gray-400'}`}>
+                            <span className={`transform transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180 text-petroleo-600 dark:text-petroleo-400' : 'text-gray-400'}`}>
                                 <i className="fa-solid fa-chevron-down"></i>
                             </span>
                         </button>
                         <div 
                             className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === index ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}
                         >
-                            <div className="p-4 bg-gray-50 dark:bg-slate-900/30 border-t border-gray-100 dark:border-slate-700 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                            <div className="p-4 bg-gray-50 dark:bg-neutral-900/30 border-t border-gray-100 dark:border-neutral-700 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
                                 {faq.answer}
                             </div>
                         </div>

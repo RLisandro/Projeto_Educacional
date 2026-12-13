@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState } from 'react';
 import AboutModal from './AboutModal';
 import AdvertiseModal from './AdvertiseModal';
@@ -7,10 +7,10 @@ import PrivacyModal from './PrivacyModal';
 import { LockClosedIcon } from './icons/LockClosedIcon';
 
 interface FooterProps {
-    onAdminClick: () => void;
+    onTeacherClick: () => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
+const Footer: React.FC<FooterProps> = ({ onTeacherClick }) => {
     const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
     const [isAdvertiseModalOpen, setIsAdvertiseModalOpen] = useState(false);
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -25,7 +25,7 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
                             <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" />
                         </svg>
                         <p className="font-bold text-white text-2xl uppercase tracking-tighter">
-                            Educa<span className="text-orange-400">Mais</span>
+                            Educação é o <span className="text-stone-300">Futuro</span>
                         </p>
                     </div>
                     <div className="flex justify-center flex-wrap gap-x-6 gap-y-2 mb-6 text-sm font-medium">
@@ -35,19 +35,19 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
                         <button onClick={() => setIsPrivacyModalOpen(true)} className="hover:text-white transition-colors">Privacidade</button>
                     </div>
                      <div className="flex justify-center space-x-6 mb-6 text-xl">
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Facebook"><i className="fab fa-facebook"></i></a>
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Twitter"><i className="fab fa-twitter"></i></a>
-                        <a href="#" className="hover:text-orange-400 transition-colors" aria-label="Youtube"><i className="fab fa-youtube"></i></a>
+                        <a href="#" className="hover:text-stone-300 transition-colors" aria-label="Facebook"><i className="fab fa-facebook"></i></a>
+                        <a href="#" className="hover:text-stone-300 transition-colors" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+                        <a href="#" className="hover:text-stone-300 transition-colors" aria-label="Twitter"><i className="fab fa-twitter"></i></a>
+                        <a href="#" className="hover:text-stone-300 transition-colors" aria-label="Youtube"><i className="fab fa-youtube"></i></a>
                     </div>
-                    <p className="text-xs font-bold uppercase tracking-widest opacity-50">&copy; {new Date().getFullYear()} EducaMais Portal Educacional. Todos os direitos reservados.</p>
+                    <p className="text-xs font-bold uppercase tracking-widest opacity-50">&copy; {new Date().getFullYear()} Educação é o Futuro Portal Educacional. Todos os direitos reservados.</p>
                     <div className="mt-6 border-t border-gray-700 pt-4">
                         <button
-                            onClick={onAdminClick}
+                            onClick={onTeacherClick}
                             className="group inline-flex items-center gap-2 rounded-full bg-gray-700/50 dark:bg-gray-900/50 px-4 py-2 text-xs text-gray-400 dark:text-gray-500 hover:bg-gray-600/80 dark:hover:bg-gray-800/80 hover:text-white dark:hover:text-gray-300 transition-all duration-300"
                         >
-                            <LockClosedIcon className="h-4 w-4 text-gray-500 dark:text-gray-600 group-hover:text-orange-400 transition-colors" />
-                            <span>Acesso Restrito</span>
+                            <LockClosedIcon className="h-4 w-4 text-gray-500 dark:text-gray-600 group-hover:text-stone-300 transition-colors" />
+                            <span>Área do Professor</span>
                         </button>
                     </div>
                 </div>

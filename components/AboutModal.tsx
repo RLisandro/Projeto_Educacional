@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useRef } from 'react';
 import { XIcon } from './icons/XIcon';
 
@@ -39,7 +39,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             >
                 <header className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
                     <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
-                        Sobre o <span className="text-blue-600 dark:text-blue-400">Educação</span> <span className="text-gray-500 font-normal">e</span> <span className="text-orange-500 dark:text-orange-400">Mais</span>
+                        Sobre o <span className="text-petroleo-600 dark:text-petroleo-400">Educação</span> <span className="text-gray-500 font-normal">e</span> <span className="text-stone-600 dark:text-stone-300">Mais</span>
                     </h2>
                     <button onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors" aria-label="Fechar modal">
                         <XIcon className="h-6 w-6" />
@@ -59,7 +59,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                  <footer className="p-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-200 dark:border-gray-700 text-right rounded-b-lg transition-colors duration-300">
                     <button 
                         onClick={onClose}
-                        className="bg-blue-700 text-white py-2 px-4 rounded-md font-semibold hover:bg-blue-800 transition-colors"
+                        className="bg-terracota-700 text-white py-2 px-4 rounded-md font-semibold hover:bg-terracota-800 transition-colors"
                     >
                         Fechar
                     </button>

@@ -17,7 +17,7 @@ interface HeaderProps {
     onNavLinkClick: (category: ContentCategory) => void;
     onTranslateClick: () => void;
     onLoginClick: () => void;
-    currentUser?: { name: string; email: string } | null;
+    currentUser?: { name: string; email: string; role?: 'professor' | 'aluno'; avatar?: string } | null;
     onLogout: () => void;
     searchQuery: string;
     onSearch: (query: string) => void;
@@ -66,33 +66,33 @@ const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* Barra de Busca (Desktop) */}
-                <div className="hidden lg:flex flex-1 max-w-md relative group">
-                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none transition-colors group-focus-within:text-blue-500">
+                <div className="hidden md:flex flex-1 min-w-[200px] max-w-xs relative group">
+                    <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none transition-colors group-focus-within:text-petroleo-500">
                         <SearchIcon className="h-4 w-4 text-gray-400" />
                     </span>
                     <input
                         type="search"
                         value={searchQuery}
                         onChange={(e) => onSearch(e.target.value)}
-                        placeholder="Busque por matérias..."
-                        className="w-full py-2 pl-10 pr-4 text-sm bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 focus:border-blue-400 dark:focus:border-orange-400 focus:bg-gradient-to-r focus:from-blue-50/50 focus:to-transparent dark:focus:from-slate-700 dark:focus:to-transparent transition-all duration-300 placeholder:text-gray-500 dark:placeholder:text-gray-400"
+                        placeholder="Buscar..."
+                        className="w-full py-2 pl-10 pr-4 text-sm bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-petroleo-100 dark:focus:ring-petroleo-900/30 focus:border-petroleo-400 dark:focus:border-stone-300 transition-all duration-300 placeholder:text-gray-500 dark:placeholder:text-gray-400"
                         aria-label="Buscar"
                     />
                 </div>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center space-x-1">
+                <nav className="hidden lg:flex items-center gap-1 flex-shrink-0">
                     {navLinks.map((link) => (
                         <a 
                             key={link.name} 
                             href={link.href}
                             onClick={(e) => handleLinkClick(e, link.name)}
-                            className="group flex items-center gap-2.5 rounded-lg p-2 font-semibold text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-slate-800/60 transition-colors duration-200"
+                            className="group flex items-center gap-2 rounded-lg px-2 py-1.5 font-semibold text-gray-600 dark:text-gray-300 hover:bg-petroleo-50 dark:hover:bg-neutral-800/60 transition-colors duration-200 whitespace-nowrap"
                         >
-                           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm border border-gray-200 dark:border-slate-600 group-hover:bg-blue-500 dark:group-hover:bg-orange-500 transition-all duration-300">
-                                <i className={`${link.icon} text-blue-600 dark:text-orange-400 group-hover:text-white dark:group-hover:text-white transition-colors text-sm`}></i>
+                           <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white dark:bg-neutral-700 shadow-sm border border-gray-200 dark:border-neutral-600 group-hover:bg-petroleo-500 dark:group-hover:bg-stone-600 transition-all duration-300 flex-shrink-0">
+                                <i className={`${link.icon} text-petroleo-600 dark:text-stone-300 group-hover:text-white dark:group-hover:text-white transition-colors text-xs`}></i>
                            </div>
-                           <span className="text-sm group-hover:text-gray-800 dark:group-hover:text-white transition-colors hidden xl:inline">{link.name}</span>
+                           <span className="text-xs group-hover:text-gray-800 dark:group-hover:text-white transition-colors hidden xl:inline">{link.name}</span>
                         </a>
                     ))}
                 </nav>
@@ -101,7 +101,7 @@ const Header: React.FC<HeaderProps> = ({
                 <div className="hidden md:flex items-center gap-2 flex-shrink-0">
                     <button 
                         onClick={onTranslateClick}
-                        className="relative p-2 w-10 h-10 flex justify-center items-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-orange-400"
+                        className="relative p-2 w-10 h-10 flex justify-center items-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-petroleo-500 dark:focus:ring-stone-300"
                         aria-label="Abrir tradutor"
                         title="Traduzir texto"
                     >
@@ -109,7 +109,7 @@ const Header: React.FC<HeaderProps> = ({
                     </button>
                      <button 
                         onClick={toggleTheme}
-                        className="relative p-2 w-10 h-10 flex justify-center items-center rounded-full text-gray-600 dark:text-orange-400 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-orange-400"
+                        className="relative p-2 w-10 h-10 flex justify-center items-center rounded-full text-gray-600 dark:text-stone-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-petroleo-500 dark:focus:ring-stone-300"
                         aria-label="Alternar tema"
                     >
                         <MoonIcon className={`h-6 w-6 absolute transition-all duration-300 ease-in-out ${theme === 'light' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'}`} />
@@ -120,12 +120,18 @@ const Header: React.FC<HeaderProps> = ({
                         <div className="relative">
                             <button
                                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                                className="flex items-center gap-2 bg-blue-50 dark:bg-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-600 pl-3 pr-4 py-1.5 rounded-full text-sm font-semibold hover:bg-blue-100 dark:hover:bg-slate-700 transition-colors duration-300 shadow-sm"
+                                className="flex items-center gap-2 bg-petroleo-50 dark:bg-neutral-800 text-petroleo-700 dark:text-petroleo-300 border border-petroleo-200 dark:border-neutral-600 pl-3 pr-4 py-1.5 rounded-full text-sm font-semibold hover:bg-petroleo-100 dark:hover:bg-neutral-700 transition-colors duration-300 shadow-sm"
                             >
-                                <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
-                                    {currentUser.name.charAt(0)}
-                                </div>
-                                <span className="max-w-[100px] truncate hidden sm:inline">{currentUser.name}</span>
+                                {currentUser.avatar ? (
+                                    <img src={currentUser.avatar} alt={currentUser.name} className="w-8 h-8 rounded-full object-cover" />
+                                ) : (
+                                    <div className="w-8 h-8 rounded-full bg-petroleo-600 text-white flex items-center justify-center font-bold">
+                                        {currentUser.name.charAt(0)}
+                                    </div>
+                                )}
+                                <span className="max-w-[140px] truncate hidden sm:inline">
+                                    {currentUser.role === 'professor' ? 'Prof.' : 'Aluno'} {currentUser.name.trim().split(' ')[0]}
+                                </span>
                                 <i className={`fa-solid fa-chevron-down text-xs transition-transform ${isUserDropdownOpen ? 'rotate-180' : ''}`}></i>
                             </button>
                             {isUserDropdownOpen && (
@@ -150,7 +156,7 @@ const Header: React.FC<HeaderProps> = ({
                     ) : (
                         <button 
                             onClick={onLoginClick}
-                            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-blue-700 transition-colors duration-300 shadow-sm"
+                            className="flex items-center gap-2 bg-terracota-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-terracota-700 transition-colors duration-300 shadow-sm"
                             aria-label="Entrar ou cadastrar"
                         >
                             <UserIcon className="h-5 w-5" />
@@ -161,7 +167,7 @@ const Header: React.FC<HeaderProps> = ({
 
                 {/* Mobile Menu Button */}
                 <div className="md:hidden flex items-center">
-                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-petroleo-500">
                         <span className="sr-only">Abrir menu</span>
                         {isMenuOpen ? <XIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
                     </button>
@@ -169,7 +175,7 @@ const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Mobile Menu */}
-             <div className={`md:hidden absolute top-16 left-0 w-full bg-white dark:bg-gray-900 shadow-lg transition-transform duration-300 ease-in-out ${isMenuOpen ? 'transform translate-y-0' : 'transform -translate-y-[150%]'}`}>
+             <div className={`md:hidden absolute top-16 left-0 w-full bg-white dark:bg-gray-900 shadow-lg transition-transform duration-300 ease-in-out ${isMenuOpen ? 'transform tranneutral-y-0' : 'transform -tranneutral-y-[150%]'}`}>
                 <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                     <div className="relative group">
                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
@@ -180,7 +186,7 @@ const Header: React.FC<HeaderProps> = ({
                             value={searchQuery}
                             onChange={(e) => onSearch(e.target.value)}
                             placeholder="Busque por matérias..."
-                            className="w-full py-2 pl-10 pr-4 text-sm bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 focus:border-blue-400 dark:focus:border-orange-400 focus:bg-gradient-to-r focus:from-blue-50/50 focus:to-transparent dark:focus:from-slate-700 dark:focus:to-transparent transition-all duration-300"
+                            className="w-full py-2 pl-10 pr-4 text-sm bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-petroleo-100 dark:focus:ring-petroleo-900/30 focus:border-petroleo-400 dark:focus:border-stone-300 focus:bg-gradient-to-r focus:from-petroleo-50/50 focus:to-transparent dark:focus:from-neutral-700 dark:focus:to-transparent transition-all duration-300"
                         />
                     </div>
                 </div>
@@ -191,10 +197,10 @@ const Header: React.FC<HeaderProps> = ({
                             key={link.name} 
                             href={link.href}
                             onClick={(e) => handleMobileLinkClick(e, link.name)}
-                            className="group font-semibold text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-slate-800/50 rounded-lg py-2 px-3 transition-colors flex items-center gap-4"
+                            className="group font-semibold text-gray-600 dark:text-gray-300 hover:bg-petroleo-50 dark:hover:bg-neutral-800/50 rounded-lg py-2 px-3 transition-colors flex items-center gap-4"
                         >
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-700 group-hover:bg-blue-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
-                                <i className={`${link.icon} w-5 text-center text-blue-600 dark:text-orange-400`}></i>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-neutral-700 group-hover:bg-petroleo-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
+                                <i className={`${link.icon} w-5 text-center text-petroleo-600 dark:text-stone-300`}></i>
                             </div>
                             <span className="group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors">{link.name}</span>
                         </a>
@@ -204,7 +210,7 @@ const Header: React.FC<HeaderProps> = ({
                          {currentUser ? (
                             <>
                                 <div className="flex items-center gap-3 px-3 py-2 mb-2">
-                                    <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-lg">
+                                    <div className="w-10 h-10 rounded-full bg-petroleo-600 text-white flex items-center justify-center font-bold text-lg">
                                         {currentUser.name.charAt(0)}
                                     </div>
                                     <div className="overflow-hidden">
@@ -231,11 +237,11 @@ const Header: React.FC<HeaderProps> = ({
                                     onLoginClick();
                                     setIsMenuOpen(false);
                                 }}
-                                className="group w-full flex items-center gap-4 py-2 px-3 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-slate-800/50 transition-colors"
+                                className="group w-full flex items-center gap-4 py-2 px-3 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-petroleo-50 dark:hover:bg-neutral-800/50 transition-colors"
                                 aria-label="Entrar ou cadastrar"
                             >
-                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-700 group-hover:bg-blue-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
-                                    <UserIcon className="w-5 h-5 text-blue-600 dark:text-orange-400"/>
+                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-neutral-700 group-hover:bg-petroleo-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
+                                    <UserIcon className="w-5 h-5 text-petroleo-600 dark:text-stone-300"/>
                                 </div>
                                 <span className="group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors">Entrar / Cadastrar</span>
                             </button>
@@ -246,11 +252,11 @@ const Header: React.FC<HeaderProps> = ({
                                 onTranslateClick();
                                 setIsMenuOpen(false);
                             }}
-                            className="group w-full flex items-center gap-4 py-2 px-3 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-slate-800/50 transition-colors"
+                            className="group w-full flex items-center gap-4 py-2 px-3 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-petroleo-50 dark:hover:bg-neutral-800/50 transition-colors"
                             aria-label="Abrir tradutor"
                         >
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-700 group-hover:bg-blue-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
-                                <TranslateIcon className="w-5 h-5 text-blue-600 dark:text-orange-400"/>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-neutral-700 group-hover:bg-petroleo-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
+                                <TranslateIcon className="w-5 h-5 text-petroleo-600 dark:text-stone-300"/>
                             </div>
                             <span className="group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors">Traduzir Texto</span>
                         </button>
@@ -260,14 +266,14 @@ const Header: React.FC<HeaderProps> = ({
                                 toggleTheme();
                                 setIsMenuOpen(false);
                             }}
-                            className="group w-full flex items-center gap-4 py-2 px-3 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-slate-800/50 transition-colors"
+                            className="group w-full flex items-center gap-4 py-2 px-3 rounded-lg font-semibold text-gray-600 dark:text-gray-300 hover:bg-petroleo-50 dark:hover:bg-neutral-800/50 transition-colors"
                             aria-label="Alternar tema"
                         >
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-700 group-hover:bg-blue-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-neutral-700 group-hover:bg-petroleo-100 dark:group-hover:bg-orange-900/40 transition-colors duration-200">
                                 {theme === 'light' ? (
-                                    <MoonIcon className="w-5 h-5 text-blue-600 dark:text-orange-400" />
+                                    <MoonIcon className="w-5 h-5 text-petroleo-600 dark:text-stone-300" />
                                 ) : (
-                                    <SunIcon className="w-5 h-5 text-blue-600 dark:text-orange-400" />
+                                    <SunIcon className="w-5 h-5 text-petroleo-600 dark:text-stone-300" />
                                 )}
                             </div>
                             <span className="group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors">

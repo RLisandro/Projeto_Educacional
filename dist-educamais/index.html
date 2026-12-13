@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação é o Futuro - Portal Educacional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Paleta "Ciências Humanas" — Azul Petróleo, Terracota, Dourado, Bege e Grafite
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              petroleo: {
+                50: '#F2F7F4', 100: '#DFECE5', 200: '#C0D9CB', 300: '#95BEA8',
+                400: '#679E82', 500: '#457F63', 600: '#33654D', 700: '#29513E',
+                800: '#224133', 900: '#1B3529', 950: '#0E1D16',
+              },
+              terracota: {
+                50: '#FBF5F2', 100: '#F5E7E0', 200: '#EAD0C3', 300: '#DAB09C',
+                400: '#C8896E', 500: '#B86B4B', 600: '#A3583A', 700: '#87462E',
+                800: '#6E3B28', 900: '#5A3224', 950: '#30170F',
+              },
+              dourado: {
+                50: '#FBF8F1', 100: '#F5EEDC', 200: '#EADBB8', 300: '#DCBF88',
+                400: '#CC9F58', 500: '#BC883B', 600: '#A16F2D', 700: '#835725',
+                800: '#6B4722', 900: '#583B1E', 950: '#321F0E',
+              },
+              bege: '#FAF8F5',
+              grafite: '#292524',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-blue: #33654D;
+        --accent-yellow: #B86B4B;
+        --bg-gray: #FAF8F5;
+        --border-gray: #E6E1D8;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        color: #2D3748;
+        background-color: var(--bg-gray);
+        -webkit-tap-highlight-color: transparent;
+        overflow-x: hidden;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        75% { transform: translateX(4px); }
+      }
+      .animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+      .animate-shake { animation: shake 0.3s ease-in-out; }
+
+      .premium-card {
+        background: white;
+        border: 1px solid var(--border-gray);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .premium-card:hover {
+        border-color: #d9cdb8;
+        box-shadow: 0 12px 30px -10px rgba(31, 78, 95, 0.18);
+        transform: translateY(-3px);
+      }
+
+      .dark body { background-color: #0a0a0a; color: #cbd5e1; }
+      .dark .premium-card { background: #171717; border-color: #262626; }
+      .dark .premium-card:hover { border-color: var(--primary-blue); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5); }
+    </style>
+
+<!-- Puter.js: IA gratuita e sem necessidade de chave de API, usada pelo EducaBot -->
+<script src="https://js.puter.com/v2/"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-C_c6px9s.js"></script>
+</head>
+<body class="transition-colors duration-300">
+    <div id="root"></div>
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      window.addEventListener('load', function() {
+        if (window.VLibras && typeof window.VLibras.Widget === 'function') {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+        }
+      });
+    </script>
+</body>
+</html>

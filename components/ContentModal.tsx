@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useRef } from 'react';
 import { XIcon } from './icons/XIcon';
 import type { ContentItem, ContentItemType, ContentCategory } from '../types';
@@ -21,8 +21,8 @@ const categoryIcons: Record<ContentCategory, string> = {
 const itemIcons: Record<ContentItemType, string> = {
     'PDF': 'fa-solid fa-file-pdf text-red-500',
     'Vídeo': 'fa-solid fa-play-circle text-purple-500',
-    'Apresentação': 'fa-solid fa-file-powerpoint text-orange-500',
-    'Exercício': 'fa-solid fa-clipboard-list text-blue-500',
+    'Apresentação': 'fa-solid fa-file-powerpoint text-stone-600',
+    'Exercício': 'fa-solid fa-clipboard-list text-petroleo-500',
     'Link': 'fa-solid fa-external-link-alt text-green-500',
 };
 
@@ -57,7 +57,7 @@ const ContentModal: React.FC<ContentModalProps> = ({ isOpen, onClose, category, 
             >
                 <header className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-t-lg transition-colors duration-300">
                     <div className="flex items-center gap-3">
-                        <i className={`${categoryIcons[category]} h-7 w-7 text-blue-700 dark:text-blue-400`}></i>
+                        <i className={`${categoryIcons[category]} h-7 w-7 text-petroleo-700 dark:text-petroleo-400`}></i>
                         <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{category}</h2>
                     </div>
                     <button onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
@@ -70,7 +70,7 @@ const ContentModal: React.FC<ContentModalProps> = ({ isOpen, onClose, category, 
                         {items.length > 0 ? (
                             <ul className="space-y-4">
                                 {items.map(item => (
-                                    <li key={item.id} className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-blue-200 dark:hover:border-blue-900 transition-all duration-200 shadow-sm">
+                                    <li key={item.id} className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-petroleo-200 dark:hover:border-petroleo-900 transition-all duration-200 shadow-sm">
                                         <div className="flex items-start gap-4">
                                             <div className="w-12 h-12 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
                                                 <i className={`${itemIcons[item.type]} text-2xl`}></i>
@@ -85,7 +85,7 @@ const ContentModal: React.FC<ContentModalProps> = ({ isOpen, onClose, category, 
                                                 href={item.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="w-full sm:w-auto flex-shrink-0 bg-blue-600 text-white py-2 px-4 rounded-md font-semibold hover:bg-blue-700 transition-colors text-sm text-center flex items-center justify-center gap-2"
+                                                className="w-full sm:w-auto flex-shrink-0 bg-terracota-600 text-white py-2 px-4 rounded-md font-semibold hover:bg-terracota-700 transition-colors text-sm text-center flex items-center justify-center gap-2"
                                             >
                                                 {item.type === 'Vídeo' ? <i className="fa-solid fa-play"></i> : null}
                                                 Acessar
@@ -120,7 +120,7 @@ const ContentModal: React.FC<ContentModalProps> = ({ isOpen, onClose, category, 
                 <footer className="p-4 bg-gray-100 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 text-right rounded-b-lg transition-colors duration-300">
                     <button 
                         onClick={onClose}
-                        className="bg-slate-600 text-white py-2 px-6 rounded-md font-bold hover:bg-slate-700 transition-colors text-sm"
+                        className="bg-neutral-600 text-white py-2 px-6 rounded-md font-bold hover:bg-neutral-700 transition-colors text-sm"
                     >
                         Fechar
                     </button>
